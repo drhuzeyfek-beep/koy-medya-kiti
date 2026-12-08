@@ -163,4 +163,11 @@ document.getElementById('copy').addEventListener('click',function(){
 });
 </script>
 
+<script>
+if(window.parent!==window){
+  var send=function(){window.parent.postMessage({kitHeight:Math.ceil(document.body.getBoundingClientRect().height)},'*');};
+  if(window.ResizeObserver){new ResizeObserver(send).observe(document.body);}
+  window.addEventListener('load',send);setTimeout(send,1000);setTimeout(send,3000);
+}
+</script>
 </body></html>
