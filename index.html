@@ -165,7 +165,13 @@ document.getElementById('copy').addEventListener('click',function(){
 
 <script>
 if(window.parent!==window){
-  var send=function(){window.parent.postMessage({kitHeight:Math.ceil(document.body.getBoundingClientRect().height)},'*');};
+  var send=function(){
+    var h=Math.ceil(document.body.getBoundingClientRect().height);
+    // Üst sayfa yüksekliği uyguladıysa iç kaydırma çubuğunu kapat
+    if(Math.abs(window.innerHeight-h)<60){document.documentElement.style.overflow='hidden';}
+    window.parent.postMessage({kitHeight:h},'*');
+  };
+  window.addEventListener('resize',send);
   if(window.ResizeObserver){new ResizeObserver(send).observe(document.body);}
   window.addEventListener('load',send);setTimeout(send,1000);setTimeout(send,3000);
 }
