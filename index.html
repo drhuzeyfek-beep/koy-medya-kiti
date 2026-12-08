@@ -6,17 +6,12 @@
 <style>
 /* Layout: tek sütun, telefon önce; zeytin yeşili zemin üstünde bidon sarısı vurgu, pazar tezgâhı etiketi gibi rakam kartları */
 :root{
-  --bg:#f6f5ee; --surface:#ffffff; --fg:#1f2a1c; --muted:#5d6656;
-  --olive:#3f5a2a; --oil:#e8b62c; --oil-ink:#3a2c05; --line:#dcdccd; --tag:#a3201b;
+  --bg:#FBF7F0; --surface:#FFFFFF; --fg:#231C16; --muted:#63584C;
+  --olive:#3B5939; --oil:#D99B26; --oil-ink:#231C16; --line:#E5D9C8; --tag:#B8432A;
+  color-scheme:light;
   --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#141a12; --surface:#1d251a; --fg:#eef0e6; --muted:#a7b09c;
-  --olive:#9cc27a; --oil:#f0c445; --oil-ink:#2a2003; --line:#2f3a2a; --tag:#ff7a6e; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#141a12; --surface:#1d251a; --fg:#eef0e6; --muted:#a7b09c;
-  --olive:#9cc27a; --oil:#f0c445; --oil-ink:#2a2003; --line:#2f3a2a; --tag:#ff7a6e; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
 .wrap{max-width:720px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
 h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
