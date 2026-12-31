@@ -1625,6 +1625,7 @@ section{display:grid;gap:16px;min-width:0}
   /* 2. KÖY MEKÂN HARİTASI VERİSİ */
   var LOCATIONS = {
     ev: {
+      pinX: 121,
       title: 'Mavi Kapılı Ev',
       sub: 'Durak 1 / 5 · Murat & Zeynep\'in Kiralık Evi',
       story: '40 yıllık beyaz sıvalı taş ev, yıpranmış mavi ahşap kapı ve akşam hesabının tutulduğu kahvaltı masası. B1\'de şehri bırakıp buraya yerleştiler, B2\'de 500 bin TL\'lik kasa defterini açtılar, B21\'de donan kuzuyu soba başında kurtardılar, B31\'de 40 sobayı bu avluya dizdiler.',
@@ -1632,6 +1633,7 @@ section{display:grid;gap:16px;min-width:0}
       eps: ['B1', 'B2', 'B21', 'B31']
     },
     ahir: {
+      pinX: 302,
       title: 'Pınar\'ın Ahırı',
       sub: 'Durak 2 / 5 · İlk Sürünün Kışladığı Taş Ahır',
       story: 'Komşu Pınar\'ın taş duvarlı avlusu ve kiremit çatılı ahırı. B11\'de ilk 15 koyun buradan alındı; B12\'de sürü kaçtı, B14\'te ilk kuzu zor doğumla kurtuldu, B19\'da kar yüküyle ahırın kirişi çatlayınca kendi toprağına geçiş yolculuğu başladı.',
@@ -1639,6 +1641,7 @@ section{display:grid;gap:16px;min-width:0}
       eps: ['B11', 'B12', 'B14', 'B19']
     },
     yamac: {
+      pinX: 516,
       title: 'Gülsüm Teyze\'nin Yamaç Evi',
       sub: 'Durak 3 / 5 · Dere Vadisine Bakan Yamaç',
       story: 'Dere boyundaki 5 dönüm arazinin eski sahibi Gülsüm Teyze\'nin evi. B22\'de tarla kaporası burada verildi, B23\'te kilerden çıkardığı kablo makarasıyla vadide yıllar sonra ilk ışık yandı, B30\'da imece kazanı kaynadı, B31\'de soba külüyle buzlu yol açıldı.',
@@ -1646,6 +1649,7 @@ section{display:grid;gap:16px;min-width:0}
       eps: ['B22', 'B23', 'B30', 'B31']
     },
     agil: {
+      pinX: 521,
       title: 'Dere Boyu 5 Dönüm & Taş Ağıl',
       sub: 'Durak 4 / 5 · Kendi Toprağımız (250.000 TL)',
       story: 'B23\'te sürü buzlu patikadan fenerle indirildi ve ısıtıcı/kamera kuruldu. B27\'de çitin dışına kurt geldi; B28–B29\'da Karabaş nöbete geçip yeni kuzuyu korudu, sürü 28 başa ulaştı; B30\'da köy imecesiyle ağıl 40 başlık oldu.',
@@ -1653,6 +1657,7 @@ section{display:grid;gap:16px;min-width:0}
       eps: ['B23', 'B27', 'B28', 'B29', 'B30']
     },
     yol: {
+      pinX: 737,
       title: 'Köy Yolu & İlçe Pazarı / Mandıra',
       sub: 'Durak 5 / 5 · Ticaret ve Süt Ortaklığı Hattı',
       story: 'B4–B7\'de 600 kg ve 2 ton domates Kadir Abi\'ye taşındı, B8\'de İzmir yolunda Göktaş Oto Lastik yetişti, B18\'de 20 koyun pazarda satıldı, B24–B26\'da Sabri Amca\'yla günlük süt ortaklığı doğdu, B31\'de kapanan sobacıdan 40 soba alındı.',
@@ -1661,7 +1666,7 @@ section{display:grid;gap:16px;min-width:0}
     }
   };
 
-  function selectLocation(key){
+  function selectLocation(key, scrollMap){
     var loc = LOCATIONS[key];
     if(!loc) return;
     document.querySelectorAll('.map-tab').forEach(function(btn){
@@ -1689,13 +1694,21 @@ section{display:grid;gap:16px;min-width:0}
     epsEl.querySelectorAll('[data-jump]').forEach(function(btn){
       btn.addEventListener('click', function(){ jumpToEpisode(btn.getAttribute('data-jump')); });
     });
+
+    if(scrollMap){
+      var mapBox = document.querySelector('.village-svg-box');
+      if(mapBox && mapBox.scrollWidth > mapBox.clientWidth){
+        var targetX = (loc.pinX / 860) * mapBox.scrollWidth - mapBox.clientWidth / 2;
+        mapBox.scrollTo({ left: Math.max(0, targetX), behavior: 'smooth' });
+      }
+    }
     notifyHeight();
   }
 
   document.querySelectorAll('.map-tab, .loc-pin').forEach(function(node){
-    node.addEventListener('click', function(){ selectLocation(node.getAttribute('data-loc')); });
+    node.addEventListener('click', function(){ selectLocation(node.getAttribute('data-loc'), true); });
     node.addEventListener('keydown', function(e){
-      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); selectLocation(node.getAttribute('data-loc')); }
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); selectLocation(node.getAttribute('data-loc'), true); }
     });
   });
 
@@ -1822,10 +1835,12 @@ section{display:grid;gap:16px;min-width:0}
 
   function jumpToEpisode(epId){
     var target = document.getElementById('ep-' + epId);
+    var expanded = false;
     if(!target){
       currentFilter = 'all';
       currentQuery = '';
       showAll = true;
+      expanded = true;
       searchEl.value = '';
       clearBtn.hidden = true;
       document.querySelectorAll('.filter-btn').forEach(function(b){
@@ -1837,8 +1852,21 @@ section{display:grid;gap:16px;min-width:0}
     if(target){
       document.querySelectorAll('.ep-card.is-highlight').forEach(function(c){ c.classList.remove('is-highlight'); });
       target.classList.add('is-highlight');
-      target.scrollIntoView({behavior:'smooth', block:'center'});
-      setTimeout(function(){ target.classList.remove('is-highlight'); }, 2400);
+      var doScroll = function(){
+        var h = Math.ceil(document.body.getBoundingClientRect().height);
+        var y = Math.round(target.getBoundingClientRect().top + window.scrollY);
+        if(window.parent !== window){
+          window.parent.postMessage({ kitHeight: h, kitScrollTo: y }, '*');
+        } else {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      };
+      if(expanded){
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(doScroll, 80); }); });
+      } else {
+        doScroll();
+      }
+      setTimeout(function(){ target.classList.remove('is-highlight'); }, 2800);
     }
   }
 
@@ -1912,8 +1940,14 @@ section{display:grid;gap:16px;min-width:0}
   }
 
   // Initial render
-  selectLocation('ev');
+  selectLocation('ev', false);
   renderEpisodes();
+
+  // Start cash chart scrolled to latest episode (B31) on narrow mobile screens
+  var chartBox = document.querySelector('.chart-svg-box');
+  if(chartBox && chartBox.scrollWidth > chartBox.clientWidth){
+    chartBox.scrollLeft = chartBox.scrollWidth;
+  }
 
   if(window.parent !== window){
     var send = function(){
