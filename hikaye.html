@@ -1,0 +1,1862 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Çınarlı Köyü · Hikâye Haritası — Köy Piyasası (@koy.piyasasi)</title>
+<meta name="description" content="Murat ile Zeynep 500 bin TL ile Çınarlı Köyü'ne geldi. 31 bölümde neler oldu, kasa nereye gitti, kararları yorumlar nasıl değiştirdi? İnteraktif köy haritası, kasa grafiği ve tüm bölümler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Köy Piyasası görsel dili: sıcak krem, zeytin yeşili, kiremit ve hasat sarısı; medya kitiyle birebir uyumlu */
+:root{
+  --bg:#FBF7F0;
+  --parchment:#F6F5EE;
+  --surface:#FFFFFF;
+  --fg:#231C16;
+  --muted:#63584C;
+  --olive:#3F5A2A;
+  --olive-deep:#3B5939;
+  --olive-soft:#E9EFE7;
+  --oil:#E8B62C;
+  --oil-warm:#D99B26;
+  --oil-soft:#FDF3D7;
+  --oil-ink:#231C16;
+  --line:#E5D9C8;
+  --tag:#B94427;
+  --tag-hover:#9A341E;
+  --tag-soft:#FCEBE6;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:max(16px,env(safe-area-inset-top,0px));overflow-x:clip}
+body{
+  margin:0;padding:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+img,svg{max-width:100%;display:block}
+[hidden]:not([hidden=until-found i]){display:none!important}
+
+.wrap{
+  max-width:960px;
+  margin:0 auto;
+  padding-block:24px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;
+  gap:40px;
+}
+
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.2vw,3.15rem);font-weight:800;color:var(--olive);letter-spacing:-0.015em}
+h2{font-size:clamp(1.42rem,3vw,1.78rem);font-weight:800;color:var(--fg)}
+h3{font-size:1.1rem;font-weight:700;color:var(--fg)}
+p{margin:0}
+a{color:var(--olive);text-underline-offset:3px}
+button,input{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-visible{
+  outline:3px solid var(--oil-warm);
+  outline-offset:2px;
+}
+
+.eyebrow{
+  font-size:.75rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:700;
+}
+.note{font-size:.85rem;color:var(--muted);line-height:1.5}
+section{display:grid;gap:16px;min-width:0}
+
+/* Top bar & Hero */
+.topbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--tag);
+  color:#fff;
+  text-decoration:none;
+  font-family:var(--display);
+  font-weight:600;
+  font-size:.94rem;
+  padding:4px 13px;
+  border-radius:999px;
+  transition:background-color .15s ease,transform .15s ease;
+}
+.badge:hover{background:var(--tag-hover);transform:translateY(-1px)}
+.topnav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+.topnav a{
+  font-size:.85rem;
+  font-weight:600;
+  text-decoration:none;
+  color:var(--olive);
+  background:var(--olive-soft);
+  padding:5px 11px;
+  border-radius:999px;
+  transition:background-color .15s ease;
+}
+.topnav a:hover{background:#DCE6D8}
+
+.hero{
+  display:grid;
+  gap:18px;
+}
+.hero-copy{
+  display:grid;
+  gap:12px;
+}
+.lead{
+  font-size:clamp(1.02rem,2.2vw,1.16rem);
+  font-weight:500;
+  color:var(--fg);
+  line-height:1.55;
+  max-width:72ch;
+}
+.fiction-banner{
+  display:inline-flex;
+  align-items:flex-start;
+  gap:8px;
+  background:var(--parchment);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:9px 13px;
+  font-size:.83rem;
+  color:var(--muted);
+}
+.fiction-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--oil-warm);
+  flex:0 0 auto;margin-top:6px;
+}
+
+/* Catch-up box */
+.catchup{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:18px;
+  display:grid;
+  gap:14px;
+  box-shadow:0 8px 24px rgba(35,28,22,.05);
+}
+.catchup-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:6px 14px;
+}
+.catchup-head h2{font-size:1.2rem;color:var(--olive)}
+.catchup-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.quick-card{
+  position:relative;
+  background:var(--parchment);
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  padding:12px 13px;
+  display:grid;
+  gap:6px;
+  align-content:space-between;
+  cursor:pointer;
+  text-align:left;
+  color:var(--fg);
+  transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease,background-color .15s ease;
+}
+.quick-card:hover{
+  border-color:var(--olive);
+  background:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(35,28,22,.07);
+}
+.quick-card.is-latest{
+  background:linear-gradient(155deg,#FFF8E4 0%,var(--parchment) 100%);
+  border-color:var(--oil-warm);
+}
+.quick-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+.quick-ep{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:.82rem;
+  color:var(--olive);
+  letter-spacing:.03em;
+}
+.quick-metric{
+  font-size:.74rem;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--olive-soft);
+  color:var(--olive);
+  font-variant-numeric:tabular-nums;
+}
+.quick-card.is-latest .quick-metric{
+  background:var(--tag);
+  color:#fff;
+}
+.quick-title{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.02rem;
+  line-height:1.2;
+}
+.quick-sub{
+  font-size:.79rem;
+  color:var(--muted);
+  line-height:1.35;
+}
+.quick-links{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  padding-top:5px;
+  border-top:1px dashed var(--line);
+  font-size:.76rem;
+  font-weight:600;
+  white-space:nowrap;
+}
+.quick-jump{color:var(--olive)}
+.quick-reel{
+  color:var(--tag);
+  text-decoration:none;
+  padding:2px 6px;
+  border-radius:6px;
+}
+.quick-reel:hover{background:var(--tag-soft)}
+
+/* Panel / Card base */
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:20px;
+  display:grid;
+  gap:18px;
+  box-shadow:0 6px 22px rgba(35,28,22,.045);
+  min-width:0;
+}
+
+/* Block 2: Goal & Cash Chart */
+.goal-box{
+  background:var(--parchment);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+  display:grid;
+  gap:12px;
+}
+.goal-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px 16px;
+}
+.goal-label{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:1.05rem;
+  color:var(--olive);
+  letter-spacing:.02em;
+}
+.goal-nums{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:8px;
+  font-variant-numeric:tabular-nums;
+}
+.goal-nums strong{
+  font-family:var(--display);
+  font-size:1.6rem;
+  font-weight:800;
+  color:var(--fg);
+  line-height:1;
+}
+.goal-pct{
+  background:var(--oil);
+  color:var(--oil-ink);
+  font-family:var(--display);
+  font-weight:800;
+  font-size:.95rem;
+  padding:2px 10px;
+  border-radius:999px;
+}
+.goal-track-wrap{
+  position:relative;
+  padding-top:22px;
+}
+.goal-marker{
+  position:absolute;
+  top:0;
+  left:34.9%;
+  transform:translateX(-50%);
+  font-size:.72rem;
+  font-weight:700;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.goal-marker::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:100%;
+  width:2px;
+  height:18px;
+  background:var(--tag);
+  opacity:.75;
+  transform:translateX(-50%);
+}
+.goal-track{
+  height:16px;
+  background:#EAE1D3;
+  border-radius:999px;
+  overflow:hidden;
+  display:flex;
+  border:1px solid #DDD1BE;
+}
+.goal-seg-land{
+  width:25%;
+  background:var(--olive);
+  height:100%;
+}
+.goal-seg-cash{
+  width:1.318%;
+  min-width:6px;
+  background:var(--oil);
+  height:100%;
+}
+.goal-legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  font-size:.82rem;
+  color:var(--muted);
+}
+.legend-item{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.dot{
+  width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 auto;
+}
+.dot-land{background:var(--olive)}
+.dot-cash{background:var(--oil)}
+.dot-b30{background:var(--tag)}
+
+/* Cash Chart SVG */
+.chart-wrap{
+  display:grid;
+  gap:12px;
+  min-width:0;
+}
+.chart-head{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.chart-svg-box{
+  width:100%;
+  background:var(--parchment);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px 10px 8px;
+}
+.chart-svg{
+  width:100%;
+  height:auto;
+  overflow:visible;
+}
+.chart-pt{cursor:pointer}
+.chart-pt .pt-halo{
+  fill:var(--tag);
+  opacity:0;
+  transition:opacity .15s ease,r .15s ease;
+}
+.chart-pt:hover .pt-halo,.chart-pt.is-active .pt-halo{
+  opacity:.2;
+}
+.chart-pt .pt-dot{
+  fill:#fff;
+  stroke:var(--tag);
+  stroke-width:3;
+  transition:r .15s ease,fill .15s ease;
+}
+.chart-pt.is-active .pt-dot{
+  fill:var(--tag);
+}
+.chart-pt-label{
+  font-family:var(--body);
+  font-size:11px;
+  font-weight:700;
+  fill:var(--muted);
+  text-anchor:middle;
+  user-select:none;
+  paint-order:stroke;
+  stroke:var(--parchment);
+  stroke-width:4px;
+  stroke-linejoin:round;
+}
+.chart-pt.is-active .chart-pt-label{
+  fill:var(--tag);
+}
+.chart-readout{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 16px;
+  background:#FFFDF9;
+  border:1.5px solid var(--line);
+  border-left:4px solid var(--tag);
+  border-radius:12px;
+  padding:12px 14px;
+}
+.readout-main{
+  display:grid;
+  gap:2px;
+}
+.readout-ep{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:1.05rem;
+  color:var(--fg);
+}
+.readout-desc{
+  font-size:.87rem;
+  color:var(--muted);
+}
+.readout-val{
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.readout-val strong{
+  display:block;
+  font-family:var(--display);
+  font-size:1.3rem;
+  font-weight:800;
+  color:var(--olive);
+  line-height:1.1;
+}
+.readout-val span{
+  font-size:.78rem;
+  color:var(--muted);
+  font-weight:600;
+}
+
+.pills-3{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+.summary-pill{
+  background:var(--olive-soft);
+  border:1px solid #D3E0CE;
+  border-radius:14px;
+  padding:11px 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:.88rem;
+  font-weight:600;
+  color:var(--olive-deep);
+}
+.summary-pill-icon{
+  width:30px;height:30px;border-radius:10px;
+  background:var(--olive);color:#fff;
+  display:grid;place-items:center;
+  flex:0 0 auto;
+  font-size:.95rem;
+}
+
+/* Block 3: Village Map & Characters */
+.map-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.map-tab{
+  background:var(--parchment);
+  border:1.5px solid var(--line);
+  color:var(--fg);
+  padding:7px 12px;
+  border-radius:999px;
+  font-size:.83rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.map-tab:hover{border-color:var(--olive);background:#fff}
+.map-tab.is-active{
+  background:var(--olive);
+  border-color:var(--olive);
+  color:#fff;
+}
+
+.village-svg-box{
+  background:#F3EFE2;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+}
+.village-svg{
+  width:100%;
+  height:auto;
+  display:block;
+}
+.loc-pin{cursor:pointer}
+.loc-pin .pin-ring{
+  fill:var(--oil);
+  opacity:0;
+  transition:opacity .18s ease;
+}
+.loc-pin:hover .pin-ring,.loc-pin.is-active .pin-ring{
+  opacity:.35;
+}
+.loc-pin .pin-bg{
+  fill:#FFFFFF;
+  stroke:var(--olive);
+  stroke-width:2.5;
+  transition:fill .18s ease,stroke .18s ease;
+}
+.loc-pin.is-active .pin-bg{
+  fill:var(--tag);
+  stroke:#FFFFFF;
+  stroke-width:3;
+}
+.loc-pin .pin-num{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:15px;
+  fill:var(--olive);
+  text-anchor:middle;
+  dominant-baseline:central;
+  pointer-events:none;
+}
+.loc-pin.is-active .pin-num{fill:#FFFFFF}
+.loc-pin .pin-pill{
+  fill:rgba(255,255,255,.94);
+  stroke:var(--line);
+  stroke-width:1.2;
+}
+.loc-pin.is-active .pin-pill{
+  fill:var(--olive);
+  stroke:var(--olive);
+}
+.loc-pin .pin-text{
+  font-family:var(--body);
+  font-weight:700;
+  font-size:12px;
+  fill:var(--fg);
+  text-anchor:middle;
+  pointer-events:none;
+}
+.loc-pin.is-active .pin-text{fill:#FFFFFF}
+
+.loc-detail{
+  background:var(--parchment);
+  border:1.5px solid var(--line);
+  border-left:4px solid var(--olive);
+  border-radius:16px;
+  padding:16px 18px;
+  display:grid;
+  gap:12px;
+}
+.loc-detail-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:6px 12px;
+}
+.loc-detail-sub{
+  font-size:.8rem;
+  font-weight:700;
+  color:var(--tag);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.loc-meta-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  align-items:center;
+}
+.meta-label{
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--muted);
+  margin-right:2px;
+}
+.char-pill{
+  font-size:.8rem;
+  font-weight:600;
+  background:#fff;
+  border:1px solid var(--line);
+  color:var(--fg);
+  padding:3px 10px;
+  border-radius:999px;
+}
+.ep-chip{
+  font-size:.8rem;
+  font-weight:700;
+  background:var(--olive-soft);
+  border:1px solid #C8D9C3;
+  color:var(--olive);
+  padding:4px 10px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.ep-chip:hover{
+  background:var(--olive);
+  color:#fff;
+  border-color:var(--olive);
+}
+
+/* Character Cards */
+.char-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+.char-card{
+  background:var(--parchment);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:13px 14px;
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr);
+  gap:11px;
+  align-items:start;
+}
+.char-avatar{
+  width:40px;height:40px;
+  border-radius:12px;
+  display:grid;place-items:center;
+  font-family:var(--display);
+  font-weight:800;
+  font-size:1rem;
+  color:#fff;
+  flex:0 0 auto;
+}
+.char-body{display:grid;gap:3px;min-width:0}
+.char-role{
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.char-desc{
+  font-size:.84rem;
+  color:var(--muted);
+  line-height:1.45;
+}
+
+/* Block 4: Episode Map */
+.controls{
+  display:grid;
+  gap:12px;
+}
+.filter-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.filter-btn{
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  color:var(--fg);
+  padding:7px 13px;
+  border-radius:999px;
+  font-size:.84rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.filter-btn:hover{border-color:var(--olive);background:var(--olive-soft)}
+.filter-btn.is-active{
+  background:var(--olive);
+  border-color:var(--olive);
+  color:#fff;
+}
+.search-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+.search-wrap{
+  position:relative;
+  flex:1 1 240px;
+  min-width:0;
+}
+.search-input{
+  width:100%;
+  padding:10px 36px 10px 14px;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
+  color:var(--fg);
+  font-size:.93rem;
+}
+.search-input:focus{border-color:var(--olive);outline:none;box-shadow:0 0 0 3px rgba(63,90,42,.15)}
+.search-clear{
+  position:absolute;
+  right:8px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border-radius:50%;
+  border:0;background:var(--parchment);color:var(--muted);
+  cursor:pointer;font-size:.95rem;line-height:1;
+  display:grid;place-items:center;
+}
+.search-clear:hover{background:var(--line);color:var(--fg)}
+.sort-btn{
+  background:var(--parchment);
+  border:1.5px solid var(--line);
+  color:var(--fg);
+  padding:9px 13px;
+  border-radius:12px;
+  font-size:.84rem;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.sort-btn:hover{border-color:var(--olive);background:#fff}
+.count-line{
+  font-size:.84rem;
+  color:var(--muted);
+  font-weight:500;
+}
+
+.ep-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+.ep-card{
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+  display:grid;
+  gap:10px;
+  align-content:space-between;
+  transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease;
+  min-width:0;
+}
+.ep-card:hover{
+  border-color:#C9B9A2;
+  box-shadow:0 6px 18px rgba(35,28,22,.055);
+}
+.ep-card.is-special{
+  background:linear-gradient(160deg,#FFFBF0 0%,#FFFFFF 65%);
+  border-color:#E5CE9A;
+}
+.ep-card.is-highlight{
+  border-color:var(--tag);
+  box-shadow:0 0 0 4px rgba(185,68,39,.18);
+}
+.ep-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+.ep-badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  align-items:center;
+}
+.ep-num{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:.8rem;
+  letter-spacing:.04em;
+  background:var(--olive);
+  color:#fff;
+  padding:3px 9px;
+  border-radius:999px;
+}
+.ep-card.is-special .ep-num{
+  background:var(--oil);
+  color:var(--oil-ink);
+}
+.ep-views{
+  font-size:.75rem;
+  font-weight:700;
+  background:var(--tag-soft);
+  color:var(--tag);
+  padding:3px 8px;
+  border-radius:999px;
+  font-variant-numeric:tabular-nums;
+}
+.ep-cash{
+  font-size:.76rem;
+  font-weight:700;
+  background:var(--parchment);
+  border:1px solid var(--line);
+  color:var(--fg);
+  padding:2px 8px;
+  border-radius:999px;
+  font-variant-numeric:tabular-nums;
+}
+.ep-title{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:1.15rem;
+  color:var(--fg);
+  line-height:1.2;
+}
+.ep-summary{
+  font-size:.9rem;
+  color:var(--muted);
+  line-height:1.5;
+}
+.ep-vote{
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  background:var(--olive-soft);
+  border:1px solid #C9DBC4;
+  border-radius:10px;
+  padding:6px 10px;
+  font-size:.8rem;
+  color:var(--olive-deep);
+}
+.ep-vote strong{
+  font-weight:700;
+  background:var(--olive);
+  color:#fff;
+  padding:1px 7px;
+  border-radius:6px;
+  font-size:.76rem;
+}
+.ep-vote.is-open{
+  background:var(--tag-soft);
+  border-color:#EFC4B8;
+  color:var(--tag-hover);
+}
+.ep-vote.is-open strong{
+  background:var(--tag);
+}
+.ep-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding-top:8px;
+  border-top:1px solid #EFE6D8;
+}
+.ep-era{
+  font-size:.76rem;
+  color:var(--muted);
+  font-weight:600;
+}
+.ep-watch{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:.84rem;
+  font-weight:700;
+  color:#fff;
+  background:var(--tag);
+  text-decoration:none;
+  padding:6px 12px;
+  border-radius:10px;
+  transition:background-color .15s ease,transform .15s ease;
+  white-space:nowrap;
+}
+.ep-watch:hover{background:var(--tag-hover);transform:translateY(-1px)}
+
+.empty-state{
+  background:var(--parchment);
+  border:1.5px dashed var(--line);
+  border-radius:16px;
+  padding:28px 18px;
+  text-align:center;
+  display:grid;
+  gap:10px;
+  justify-items:center;
+}
+.empty-btn{
+  background:var(--olive);
+  color:#fff;
+  border:0;
+  border-radius:10px;
+  padding:8px 16px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* Footer bar */
+.foot-cta{
+  background:var(--olive);
+  color:var(--bg);
+  border-radius:20px;
+  padding:22px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.foot-cta h2{color:var(--bg);font-size:1.35rem}
+.foot-cta p{color:rgba(251,247,240,.88);font-size:.88rem;max-width:56ch}
+.foot-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.foot-btn{
+  display:inline-flex;
+  align-items:center;
+  padding:9px 15px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:.88rem;
+  text-decoration:none;
+  transition:filter .15s ease;
+}
+.foot-btn-gold{background:var(--oil);color:var(--oil-ink)}
+.foot-btn-ghost{background:rgba(255,255,255,.14);color:var(--bg);border:1px solid rgba(255,255,255,.28)}
+.foot-btn:hover{filter:brightness(.95)}
+
+/* Responsive breakpoints */
+@media (min-width:560px){
+  .char-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pills-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:740px){
+  .wrap{padding-block:32px 64px;gap:48px}
+  .catchup-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .char-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .panel{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <!-- 1. HERO + 3 BÖLÜMDE YAKALA -->
+  <header class="hero">
+    <div class="topbar">
+      <a class="badge" href="https://www.instagram.com/koy.piyasasi/" target="_blank" rel="noopener">@koy.piyasasi</a>
+      <nav class="topnav" aria-label="Sayfa bağlantıları">
+        <a href="./index.html">Medya Kiti</a>
+        <a href="https://koypiyasasi.com/" target="_top">koypiyasasi.com</a>
+        <a href="https://www.instagram.com/koy.piyasasi/reels/" target="_blank" rel="noopener">Tüm Reels ↗</a>
+      </nav>
+    </div>
+
+    <div class="hero-copy">
+      <p class="eyebrow">İNTERAKTİF DİZİ REHBERİ · 31 ARALIK 2026</p>
+      <h1>Çınarlı Köyü · Hikâye Haritası</h1>
+      <p class="lead">Murat ile Zeynep 500 bin TL ile köye geldi; 31 bölümde neler oldu, kasa nereye gitti, kararları yorumlar nasıl değiştirdi?</p>
+      <div class="fiction-banner">
+        <span class="fiction-dot" aria-hidden="true"></span>
+        <span>Yapay zekâ ile üretilen kurgusal 3D animasyon dizisidir (31 bölüm + 50K Özel + Ara Reels yayında). Dizideki kasa, arazi, fiyat ve kâr rakamları tamamen kurgudur.</span>
+      </div>
+    </div>
+
+    <div class="catchup" aria-labelledby="h-yakala">
+      <div class="catchup-head">
+        <h2 id="h-yakala">Yeni misin? 3 Bölümde Yakala</h2>
+        <span class="note">Karta tıkla, haritada o bölüme in — ya da doğrudan Reels'i aç.</span>
+      </div>
+      <div class="catchup-grid">
+        <div class="quick-card" role="button" tabindex="0" data-jump="B1">
+          <div class="quick-top">
+            <span class="quick-ep">BÖLÜM 1</span>
+            <span class="quick-metric">1,97 Mn</span>
+          </div>
+          <div class="quick-title">Başlangıç</div>
+          <div class="quick-sub">500 bin TL ve mavi kapılı evle Çınarlı'da ilk gün.</div>
+          <div class="quick-links">
+            <span class="quick-jump">Haritada ↓</span>
+            <a class="quick-reel" href="https://www.instagram.com/reel/DgA3DtOJQF1/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Reels ↗</a>
+          </div>
+        </div>
+
+        <div class="quick-card" role="button" tabindex="0" data-jump="B12">
+          <div class="quick-top">
+            <span class="quick-ep">BÖLÜM 12</span>
+            <span class="quick-metric">2,51 Mn</span>
+          </div>
+          <div class="quick-title">Sürü Kaçtı</div>
+          <div class="quick-sub">15 koyunla hayvancılığa adım ve ilk büyük kriz.</div>
+          <div class="quick-links">
+            <span class="quick-jump">Haritada ↓</span>
+            <a class="quick-reel" href="https://www.instagram.com/reel/DgfpvL_s3qH/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Reels ↗</a>
+          </div>
+        </div>
+
+        <div class="quick-card" role="button" tabindex="0" data-jump="B26">
+          <div class="quick-top">
+            <span class="quick-ep">BÖLÜM 26</span>
+            <span class="quick-metric">3,63 Mn</span>
+          </div>
+          <div class="quick-title">Kanal Rekoru</div>
+          <div class="quick-sub">"O güğüm benim" · Sabri Amca'yla süt ortaklığı doğar.</div>
+          <div class="quick-links">
+            <span class="quick-jump">Haritada ↓</span>
+            <a class="quick-reel" href="https://www.instagram.com/koy.piyasasi/reels/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Reels ↗</a>
+          </div>
+        </div>
+
+        <div class="quick-card is-latest" role="button" tabindex="0" data-jump="B31">
+          <div class="quick-top">
+            <span class="quick-ep">BÖLÜM 31</span>
+            <span class="quick-metric">Son Bölüm</span>
+          </div>
+          <div class="quick-title">Kırk Soba</div>
+          <div class="quick-sub">Kasadaki son parayla 40 soba: TANE mi, TOPTAN mı?</div>
+          <div class="quick-links">
+            <span class="quick-jump">Haritada ↓</span>
+            <a class="quick-reel" href="https://www.instagram.com/reel/DhnoHYUIEBR/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Reels ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. CANLI KASA & EV HEDEFİ GRAFİĞİ -->
+  <section aria-labelledby="h-kasa">
+    <div>
+      <p class="eyebrow">KURGUSAL KASA VE VARLIK AKIŞI · B1 → B31</p>
+      <h2 id="h-kasa">Canlı Kasa ve "Kendi Evimiz" Hedefi</h2>
+    </div>
+
+    <div class="panel">
+      <div class="goal-box">
+        <div class="goal-top">
+          <span class="goal-label">HEDEF: KENDİ EVİMİZ (1.000.000 TL)</span>
+          <div class="goal-nums">
+            <strong>263.180 TL</strong>
+            <span class="goal-pct">%26,3</span>
+          </div>
+        </div>
+
+        <div class="goal-track-wrap" aria-label="Kendi Evimiz hedefi yüzde 26,3 dolu; B30 sonunda yüzde 34,9 idi">
+          <span class="goal-marker">B30 sonu: %34,9</span>
+          <div class="goal-track">
+            <div class="goal-seg-land" title="Dere boyu arazi: 250.000 TL (%25,0)"></div>
+            <div class="goal-seg-cash" title="B31 nakit kasa: 13.180 TL (%1,3)"></div>
+          </div>
+        </div>
+
+        <div class="goal-legend">
+          <span class="legend-item"><i class="dot dot-land"></i>Dere boyu arazi: <strong>250.000 TL</strong></span>
+          <span class="legend-item"><i class="dot dot-cash"></i>B31 nakit kasa: <strong>13.180 TL</strong></span>
+          <span class="legend-item"><i class="dot dot-b30"></i>B30 sonu: <strong>99.180 TL nakit (%34,9)</strong></span>
+        </div>
+        <p class="note">B31'de 40 soba ve 14 eksik ızgara/mazot alımıyla (−86.000 TL) kasa geçici olarak 13.180 TL'ye indi; sobalar stokta olduğu için satışla birlikte hedef çubuğu yeniden yükselecek.</p>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-head">
+          <h3>Kasa Yolculuğu (Nakit Dönüm Noktaları)</h3>
+          <span class="note">Noktalara dokun veya üzerine gel</span>
+        </div>
+
+        <div class="chart-svg-box">
+          <svg id="cashChart" class="chart-svg" viewBox="0 0 820 278" role="img" aria-label="B1 ile B31 arasındaki nakit kasa değişim grafiği"></svg>
+        </div>
+
+        <div class="chart-readout" id="chartReadout" aria-live="polite">
+          <div class="readout-main">
+            <span class="readout-ep" id="roTitle">B31 · Kırk Soba</span>
+            <span class="readout-desc" id="roDesc">40 soba (−80.000 TL) ve 14 eksik ızgara/mazot (−6.000 TL). Hedef çubuğu %34,9'dan geçici %26,3'e indi.</span>
+          </div>
+          <div class="readout-val">
+            <strong id="roCash">13.180 TL</strong>
+            <span id="roExtra">+ 250.000 TL arazi (%26,3)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pills-3">
+        <div class="summary-pill">
+          <span class="summary-pill-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v3"/><path d="M3 15h18"/><path d="M7 15v4"/><path d="M17 15v4"/><circle cx="19" cy="9" r="2"/></svg>
+          </span>
+          <span>Sürü: 28 baş (40 başlık ağıl)</span>
+        </div>
+        <div class="summary-pill">
+          <span class="summary-pill-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8"/><path d="M9 3v3l-2 3v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9l-2-3V3"/><path d="M7 13h10"/></svg>
+          </span>
+          <span>Gelir: Sabri Amca süt ortaklığı</span>
+        </div>
+        <div class="summary-pill">
+          <span class="summary-pill-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </span>
+          <span>Yayın: 31 Bölüm + 50K Özel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ÇINARLI KÖYÜ İNTERAKTİF MEKÂN & KARAKTER HARİTASI -->
+  <section aria-labelledby="h-harita">
+    <div>
+      <p class="eyebrow">KÖY REHBERİ · 5 DURAK VE 8 KARAKTER</p>
+      <h2 id="h-harita">Çınarlı Köyü Mekân ve Karakter Haritası</h2>
+    </div>
+
+    <div class="panel">
+      <div class="map-tabs" role="tablist" aria-label="Çınarlı Köyü durakları">
+        <button type="button" class="map-tab is-active" role="tab" aria-selected="true" data-loc="ev">1. Mavi Kapılı Ev</button>
+        <button type="button" class="map-tab" role="tab" aria-selected="false" data-loc="ahir">2. Pınar'ın Ahırı</button>
+        <button type="button" class="map-tab" role="tab" aria-selected="false" data-loc="yamac">3. Gülsüm Teyze'nin Yamaç Evi</button>
+        <button type="button" class="map-tab" role="tab" aria-selected="false" data-loc="agil">4. Dere Boyu &amp; Taş Ağıl</button>
+        <button type="button" class="map-tab" role="tab" aria-selected="false" data-loc="yol">5. Köy Yolu &amp; Pazar / Mandıra</button>
+      </div>
+
+      <div class="village-svg-box">
+        <svg class="village-svg" viewBox="0 0 860 390" role="img" aria-label="Çınarlı Köyü 5 duraklı etkileşimli mekân haritası">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#EAEFE5"/>
+              <stop offset="100%" stop-color="#F7F2E4"/>
+            </linearGradient>
+            <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D7DFCA"/>
+              <stop offset="100%" stop-color="#C8D3B8"/>
+            </linearGradient>
+            <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E6DFC9"/>
+              <stop offset="100%" stop-color="#DDD2B4"/>
+            </linearGradient>
+            <linearGradient id="creekGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#9AC1CE"/>
+              <stop offset="100%" stop-color="#7EAEC0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Gökyüzü ve güneş -->
+          <rect width="860" height="390" fill="url(#skyGrad)"/>
+          <circle cx="758" cy="60" r="28" fill="#E8B62C" opacity=".82"/>
+          <circle cx="758" cy="60" r="42" fill="#E8B62C" opacity=".18"/>
+          <path d="M90 56 Q106 42 126 50 Q144 40 160 56 Z" fill="#FFFFFF" opacity=".75"/>
+          <path d="M510 46 Q526 34 544 42 Q560 34 574 46 Z" fill="#FFFFFF" opacity=".68"/>
+
+          <!-- Uzak ve orta İç Anadolu tepeleri -->
+          <path d="M0 150 Q150 86 310 132 T620 118 T860 144 L860 390 L0 390 Z" fill="url(#hillFar)"/>
+          <path d="M0 205 Q210 148 430 190 T860 175 L860 390 L0 390 Z" fill="url(#hillMid)"/>
+          <path d="M0 280 Q240 245 500 285 T860 265 L860 390 L0 390 Z" fill="#E8DEC7"/>
+
+          <!-- Dere yatağı (Dere Boyu 5 Dönüm) -->
+          <path d="M290 390 C345 340, 415 325, 495 316 C575 307, 635 335, 705 390 Z" fill="url(#creekGrad)" opacity=".75"/>
+          <path d="M322 384 C370 348, 430 335, 505 328" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="10 12" opacity=".65"/>
+
+          <!-- Köy yolu (kıvrılan toprak yol) -->
+          <path d="M128 242 C210 250, 265 205, 345 215 C450 228, 565 245, 725 278 C775 288, 822 292, 860 296" fill="none" stroke="#CBB797" stroke-width="22" stroke-linecap="round"/>
+          <path d="M128 242 C210 250, 265 205, 345 215 C450 228, 565 245, 725 278 C775 288, 822 292, 860 296" fill="none" stroke="#F5EFE3" stroke-width="2.2" stroke-dasharray="9 11" opacity=".8"/>
+
+          <!-- Gülsüm Teyze'den Dere Boyu ağıla uzanan kablo hattı (B23) -->
+          <path d="M518 148 Q514 218 525 268" fill="none" stroke="#3F5A2A" stroke-width="2" stroke-dasharray="4 4" opacity=".65"/>
+
+          <!-- Dekoratif köy kavakları ve çınarlar -->
+          <g fill="#567340" opacity=".85">
+            <ellipse cx="64" cy="214" rx="14" ry="22"/>
+            <rect x="62" y="226" width="4" height="16" fill="#6F563E"/>
+            <ellipse cx="222" cy="176" rx="11" ry="18"/>
+            <rect x="220" y="188" width="4" height="13" fill="#6F563E"/>
+            <ellipse cx="445" cy="136" rx="10" ry="16"/>
+            <rect x="443" y="146" width="4" height="12" fill="#6F563E"/>
+            <ellipse cx="614" cy="276" rx="12" ry="19"/>
+            <rect x="612" y="288" width="4" height="14" fill="#6F563E"/>
+          </g>
+
+          <!-- 1. Mavi Kapılı Ev (sol orta) -->
+          <g transform="translate(88,185)">
+            <rect x="0" y="24" width="66" height="44" rx="3" fill="#FFFDF8" stroke="#6E5D4B" stroke-width="2"/>
+            <polygon points="-6,26 33,2 72,26" fill="#B94427" stroke="#7A2A17" stroke-width="2"/>
+            <rect x="25" y="42" width="16" height="26" rx="2" fill="#3A7CA5" stroke="#234F6B" stroke-width="1.8"/>
+            <rect x="7" y="38" width="12" height="12" rx="1.5" fill="#77B1D1" stroke="#3A7CA5" stroke-width="1.5"/>
+            <rect x="47" y="38" width="12" height="12" rx="1.5" fill="#77B1D1" stroke="#3A7CA5" stroke-width="1.5"/>
+            <rect x="48" y="4" width="8" height="14" fill="#8C7B6B"/>
+          </g>
+
+          <!-- 2. Pınar'ın Ahırı (orta sol) -->
+          <g transform="translate(262,138)">
+            <rect x="0" y="24" width="80" height="44" rx="3" fill="#E6D9C3" stroke="#6E5D4B" stroke-width="2"/>
+            <polygon points="-6,26 40,4 86,26" fill="#A65336" stroke="#6E331F" stroke-width="2"/>
+            <rect x="14" y="40" width="22" height="28" rx="2" fill="#7C5839" stroke="#4D3520" stroke-width="1.8"/>
+            <line x1="14" y1="40" x2="36" y2="68" stroke="#5D4028" stroke-width="1.4"/>
+            <line x1="36" y1="40" x2="14" y2="68" stroke="#5D4028" stroke-width="1.4"/>
+            <rect x="48" y="40" width="20" height="14" rx="2" fill="#5D4838"/>
+          </g>
+
+          <!-- 3. Gülsüm Teyze'nin Yamaç Evi (üst orta-sağ) -->
+          <g transform="translate(486,98)">
+            <rect x="0" y="22" width="60" height="38" rx="3" fill="#FBF7EE" stroke="#6E5D4B" stroke-width="2"/>
+            <polygon points="-5,24 30,2 65,24" fill="#B94427" stroke="#7A2A17" stroke-width="2"/>
+            <rect x="10" y="34" width="13" height="26" rx="2" fill="#4682A9" stroke="#284E68" stroke-width="1.6"/>
+            <rect x="34" y="34" width="15" height="13" rx="1.5" fill="#E8B62C" stroke="#8C6B14" stroke-width="1.5"/>
+          </g>
+
+          <!-- 4. Dere Boyu 5 Dönüm & Taş Ağıl (alt orta-sağ) -->
+          <g transform="translate(476,246)">
+            <!-- Çit -->
+            <line x1="-18" y1="54" x2="108" y2="54" stroke="#8C6A45" stroke-width="3"/>
+            <line x1="-12" y1="44" x2="-12" y2="60" stroke="#735536" stroke-width="3"/>
+            <line x1="16" y1="44" x2="16" y2="60" stroke="#735536" stroke-width="3"/>
+            <line x1="88" y1="44" x2="88" y2="60" stroke="#735536" stroke-width="3"/>
+            <line x1="104" y1="44" x2="104" y2="60" stroke="#735536" stroke-width="3"/>
+            <!-- Taş ağıl + 40 başlık yeni bölme -->
+            <rect x="0" y="18" width="58" height="36" rx="3" fill="#D5C8B2" stroke="#5E5142" stroke-width="2"/>
+            <rect x="58" y="24" width="32" height="30" rx="2" fill="#C9A87C" stroke="#6E5536" stroke-width="2"/>
+            <polygon points="-4,20 29,4 62,20" fill="#6F5E4D" stroke="#463B2F" stroke-width="1.8"/>
+            <polygon points="56,25 74,14 94,25" fill="#8C6843" stroke="#5B4229" stroke-width="1.8"/>
+            <!-- Sıcak ağıl lambası -->
+            <circle cx="29" cy="24" r="4.5" fill="#E8B62C"/>
+            <circle cx="29" cy="24" r="9" fill="#E8B62C" opacity=".32"/>
+            <rect x="21" y="34" width="16" height="20" rx="2" fill="#5D442C"/>
+          </g>
+
+          <!-- 5. Köy Yolu & İlçe Pazarı / Mandıra (sağ) -->
+          <g transform="translate(698,200)">
+            <!-- Pazar tentesi ve mandıra -->
+            <rect x="6" y="26" width="68" height="38" rx="3" fill="#FFFDF8" stroke="#6E5D4B" stroke-width="2"/>
+            <path d="M0 28 L78 28 L72 12 L6 12 Z" fill="#3F5A2A" stroke="#293D1B" stroke-width="2"/>
+            <line x1="22" y1="12" x2="20" y2="28" stroke="#E8B62C" stroke-width="3"/>
+            <line x1="40" y1="12" x2="40" y2="28" stroke="#E8B62C" stroke-width="3"/>
+            <line x1="58" y1="12" x2="60" y2="28" stroke="#E8B62C" stroke-width="3"/>
+            <!-- Süt güğümü simgesi -->
+            <rect x="20" y="42" width="12" height="18" rx="2" fill="#C7D0D4" stroke="#5B666B" stroke-width="1.6"/>
+            <rect x="38" y="42" width="12" height="18" rx="2" fill="#C7D0D4" stroke="#5B666B" stroke-width="1.6"/>
+          </g>
+
+          <!-- Etkileşimli 5 Pin -->
+          <g class="loc-pin is-active" role="button" tabindex="0" data-loc="ev" aria-label="1. Mavi Kapılı Ev">
+            <circle class="pin-ring" cx="121" cy="252" r="24"/>
+            <circle class="pin-bg" cx="121" cy="252" r="15"/>
+            <text class="pin-num" x="121" y="252">1</text>
+            <rect class="pin-pill" x="56" y="274" width="130" height="24" rx="12"/>
+            <text class="pin-text" x="121" y="290">Mavi Kapılı Ev</text>
+          </g>
+
+          <g class="loc-pin" role="button" tabindex="0" data-loc="ahir" aria-label="2. Pınar'ın Ahırı">
+            <circle class="pin-ring" cx="302" cy="144" r="24"/>
+            <circle class="pin-bg" cx="302" cy="144" r="15"/>
+            <text class="pin-num" x="302" y="144">2</text>
+            <rect class="pin-pill" x="242" y="102" width="120" height="24" rx="12"/>
+            <text class="pin-text" x="302" y="118">Pınar'ın Ahırı</text>
+          </g>
+
+          <g class="loc-pin" role="button" tabindex="0" data-loc="yamac" aria-label="3. Gülsüm Teyze'nin Yamaç Evi">
+            <circle class="pin-ring" cx="516" cy="100" r="24"/>
+            <circle class="pin-bg" cx="516" cy="100" r="15"/>
+            <text class="pin-num" x="516" y="100">3</text>
+            <rect class="pin-pill" x="430" y="58" width="172" height="24" rx="12"/>
+            <text class="pin-text" x="516" y="74">Gülsüm Teyze Yamaç Evi</text>
+          </g>
+
+          <g class="loc-pin" role="button" tabindex="0" data-loc="agil" aria-label="4. Dere Boyu 5 Dönüm ve Taş Ağıl">
+            <circle class="pin-ring" cx="521" cy="306" r="24"/>
+            <circle class="pin-bg" cx="521" cy="306" r="15"/>
+            <text class="pin-num" x="521" y="306">4</text>
+            <rect class="pin-pill" x="424" y="328" width="194" height="24" rx="12"/>
+            <text class="pin-text" x="521" y="344">Dere Boyu 5 Dönüm &amp; Ağıl</text>
+          </g>
+
+          <g class="loc-pin" role="button" tabindex="0" data-loc="yol" aria-label="5. Köy Yolu ve İlçe Pazarı / Mandıra">
+            <circle class="pin-ring" cx="737" cy="264" r="24"/>
+            <circle class="pin-bg" cx="737" cy="264" r="15"/>
+            <text class="pin-num" x="737" y="264">5</text>
+            <rect class="pin-pill" x="634" y="286" width="206" height="24" rx="12"/>
+            <text class="pin-text" x="737" y="302">Köy Yolu · Pazar / Mandıra</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="loc-detail" id="locDetail" aria-live="polite">
+        <div class="loc-detail-head">
+          <h3 id="locTitle">Mavi Kapılı Ev</h3>
+          <span class="loc-detail-sub" id="locSub">Durak 1 / 5 · Murat &amp; Zeynep'in Kiralık Evi</span>
+        </div>
+        <p id="locStory">40 yıllık beyaz sıvalı taş ev, yıpranmış mavi ahşap kapı ve akşam hesabının tutulduğu kahvaltı masası. B1'de şehri bırakıp buraya yerleştiler, B2'de 500 bin TL'lik kasa defterini açtılar, B21'de donan kuzuyu soba başında kurtardılar, B31'de 40 sobayı bu avluya dizdiler.</p>
+        <div class="loc-meta-row" id="locChars"></div>
+        <div class="loc-meta-row" id="locEps"></div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:12px">Çınarlı Köyü Karakterleri</h3>
+        <div class="char-grid">
+          <article class="char-card">
+            <div class="char-avatar" style="background:#3F5A2A">M</div>
+            <div class="char-body">
+              <span class="char-role">Pazarlıkçı · 32</span>
+              <h3>Murat</h3>
+              <p class="char-desc">Eski bakkal, hitabı "Cano". Hızlı karar alır ama sözünün ve komşunun hakkının arkasında durur.</p>
+            </div>
+          </article>
+
+          <article class="char-card">
+            <div class="char-avatar" style="background:#B94427">Z</div>
+            <div class="char-body">
+              <span class="char-role">Hesaplı · 29</span>
+              <h3>Zeynep</h3>
+              <p class="char-desc">Eski ön muhasebeci. Her kalemi iki kez kontrol eder; kasayı ve "Kendi Evimiz" hedefini ayakta tutar.</p>
+            </div>
+          </article>
+
+          <article class="char-card">
+            <div class="char-avatar" style="background:#6A5D4D">P</div>
+            <div class="char-body">
+              <span class="char-role">Komşu · İlk Sürü</span>
+              <h3>Pınar</h3>
+              <p class="char-desc">İlk 15 koyunu aldıkları, sürüyü bilen köy komşusu. Zor doğumdan gece yürüyüşüne hep yanlarında.</p>
+            </div>
+          </article>
+
+          <article class="char-card">
+            <div class="char-avatar" style="background:#3A6B88">S</div>
+            <div class="char-body">
+              <span class="char-role">Sütçü · Ortak</span>
+              <h3>Sabri Amca</h3>
+              <p class="char-desc">"O güğüm benim" sözüyle dürüstlüğü unutulmayan emektar sütçü; şimdi Murat'la günlük süt ortağı.</p>
+            </div>
+          </article>
+
+          <article class="char-card">
+            <div class="char-avatar" style="background:#8D4652">G</div>
+            <div class="char-body">
+              <span class="char-role">Yamaç Komşusu</span>
+              <h3>Gülsüm Teyze</h3>
+              <p class="char-desc">Dere boyu arazisinin eski sahibi. Kablo makarasından kulübeye ve imece sofrasına elini uzatır.</p>
+            </div>
+          </article>
+
+          <article class="char-card">
+            <div class="char-avatar" style="background:#7B603A">N</div>
+            <div class="char-body">
+              <span class="char-role">Eski Yetiştirici</span>
+              <h3>Nuri Amca</h3>
+              <p class="char-desc">Karda ağılı çökünce 20 koyununu ve Karabaş'ı emanet etti; B30 imecesinde kendi direğini getirdi.</p>
+            </div>
+          </article>
+
+          <article class="char-card">
+            <div class="char-avatar" style="background:#556B4E">C</div>
+            <div class="char-body">
+              <span class="char-role">Köy Büyüğü</span>
+              <h3>Cafer Amca</h3>
+              <p class="char-desc">Buğday, branda ve kış işlerinde deneyimli komşu; sürünün dere boyuna inişinde arkadan omuz verdi.</p>
+            </div>
+          </article>
+
+          <article class="char-card">
+            <div class="char-avatar" style="background:#D99B26;color:#231C16">KA</div>
+            <div class="char-body">
+              <span class="char-role">Sürünün İkilisi</span>
+              <h3>Karabaş &amp; Ato</h3>
+              <p class="char-desc">İzleyici oyuyla sürüde kalan koç Ato ve kuzuları kurttan koruyan çoban köpeği Karabaş.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. İNTERAKTİF BÖLÜM HARİTASI -->
+  <section id="bolumler" aria-labelledby="h-bolumler">
+    <div>
+      <p class="eyebrow">TÜM YAYIN ARŞİVİ · B1 → B31 + 50K ÖZEL + ARA REELS</p>
+      <h2 id="h-bolumler">İnteraktif Bölüm Haritası</h2>
+    </div>
+
+    <div class="controls">
+      <div class="filter-bar" role="group" aria-label="Dönem filtreleri">
+        <button type="button" class="filter-btn is-active" data-filter="all">Tümü (33)</button>
+        <button type="button" class="filter-btn" data-filter="era1">İlk Ticaretler (B1–B10)</button>
+        <button type="button" class="filter-btn" data-filter="era2">Kış &amp; Sürü (B11–B19)</button>
+        <button type="button" class="filter-btn" data-filter="era3">Kendi Toprağımız (B20–B23)</button>
+        <button type="button" class="filter-btn" data-filter="era4">Süt &amp; Karabaş (B24–B31)</button>
+        <button type="button" class="filter-btn" data-filter="top">En Çok İzlenenler</button>
+      </div>
+
+      <div class="search-row">
+        <div class="search-wrap">
+          <input id="epSearch" class="search-input" type="search" placeholder="Bölüm, karakter veya olay ara (örn. Karabaş, Sabri, soba, B26)..." aria-label="Bölüm ara">
+          <button type="button" id="searchClear" class="search-clear" aria-label="Aramayı temizle" hidden>×</button>
+        </div>
+        <button type="button" id="sortToggle" class="sort-btn" aria-pressed="false">Sıra: B1 → B31</button>
+      </div>
+
+      <p class="count-line" id="countLine">33 bölüm gösteriliyor</p>
+    </div>
+
+    <div class="ep-grid" id="epGrid"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <p><strong>Aramana uyan bölüm bulunamadı.</strong></p>
+      <p class="note">Farklı bir kelime dene ya da tüm bölümleri yeniden göster.</p>
+      <button type="button" class="empty-btn" id="resetFilters">Tüm Bölümleri Göster</button>
+    </div>
+  </section>
+
+  <!-- Alt yönlendirme -->
+  <footer class="foot-cta">
+    <div>
+      <h2>Yeni Bölümde Kararı Sen Ver</h2>
+      <p>Hafta içi 20:00 · Perşembe 20:30 · Hafta sonu 19:00 — yeni bölümler @koy.piyasasi hesabında yayınlanıyor.</p>
+    </div>
+    <div class="foot-links">
+      <a class="foot-btn foot-btn-gold" href="https://www.instagram.com/koy.piyasasi/" target="_blank" rel="noopener">Instagram'da Takip Et ↗</a>
+      <a class="foot-btn foot-btn-ghost" href="./index.html">Medya Kitine Dön</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  /* 1. KASA DÖNÜM NOKTALARI (doğrulanmış veriler) */
+  var CASH_POINTS = [
+    { id:'B1',  label:'B1',  cash:500000, land:0,      title:'B1 · Şehri Bıraktık, Köye Geldik!', desc:'Murat ile Zeynep 500.000 TL kurgusal sermaye ile Çınarlı Köyü\'ne yerleşir.', extra:'Başlangıç sermayesi' },
+    { id:'B10', label:'B10', cash:534400, land:0,      title:'B10 · Boş Dönmek Yok!', desc:'Domates, kuzu ve zeytinyağı ticaretleriyle nakit kasa ilk dönemin zirvesine çıkar.', extra:'İlk dönemin kasa zirvesi' },
+    { id:'B17', label:'B17', cash:112000, land:0,      title:'B17 · Ucuzun Ağzına Bakılır', desc:'Ağılı çöken Nuri Amca\'nın 20 koyunu 240.000 TL\'ye alınır; kasa sert düşer.', extra:'20 koyun alımı (−240.000 TL)' },
+    { id:'B18', label:'B18', cash:426000, land:0,      title:'B18 · Sözüm Söz', desc:'Pazarda dürüst pazarlıkla 20 koyun 320.000 TL\'ye satılır; "Kendi Evimiz" hedefi büyür.', extra:'20 koyun satışı (+320.000 TL)' },
+    { id:'B21', label:'B21', cash:466300, land:0,      title:'B21 · Donmuş Suluk', desc:'B20 oyu SAT uygulanır (+67.500 TL); kiralık eve yatırım iptal, kendi toprağımız kararı alınır.', extra:'Peynir +67.500 · bekçi −1.200' },
+    { id:'B23', label:'B23', cash:131700, land:250000, title:'B23 · Kendi Toprağına Yürüyüş', desc:'Dere boyu 5 dönüm tapusu (250.000 TL), elektrik hattı ve kamera/ısıtıcı ödenir.', extra:'+250.000 TL arazi · Hedef %38,2' },
+    { id:'B28', label:'B28', cash:116260, land:250000, title:'B28 · Karabaş\'ın İlk Gecesi', desc:'İlk süt ortaklığı payı (+1.520 TL) gelir; çoban köpeği Karabaş ve ekipman (−20.000 TL) alınır.', extra:'+250.000 TL arazi · Hedef %36,6' },
+    { id:'B29', label:'B29', cash:148180, land:250000, title:'B29 · Yirmi Sekizinci', desc:'21 günlük süt ortaklığı payı (+31.920 TL) kasaya girer; sürü 28 başa ulaşır.', extra:'+250.000 TL arazi · Hedef %39,8' },
+    { id:'B30', label:'B30', cash:99180,  land:250000, title:'B30 · İmece', desc:'Köy imecesiyle ağıl 40 başlığa büyütülür (−47.500 TL) ve imece sofrası (−1.500 TL) kurulur.', extra:'+250.000 TL arazi · Hedef %34,9' },
+    { id:'B31', label:'B31', cash:13180,  land:250000, title:'B31 · Kırk Soba (Son Bölüm)', desc:'40 soba (−80.000 TL) ve 14 eksik ızgara/mazot (−6.000 TL). Sobalar stokta, karar yorumlarda.', extra:'+250.000 TL arazi · Hedef %26,3' }
+  ];
+
+  function fmtTL(n){
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.') + ' TL';
+  }
+  function fmtK(n){
+    if(n>=200000) return Math.round(n/1000) + 'K';
+    if(n%1000===0) return (n/1000) + 'K';
+    return (n/1000).toFixed(1).replace('.',',') + 'K';
+  }
+
+  /* Inline SVG Cash Chart */
+  var svg = document.getElementById('cashChart');
+  var ns = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent){
+    var node = document.createElementNS(ns, tag);
+    for(var k in attrs){ node.setAttribute(k, attrs[k]); }
+    if(parent) parent.appendChild(node);
+    return node;
+  }
+
+  var padL=56, padR=26, padT=26, padB=42, W=820, H=278;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  var maxVal = 600000;
+  function xPos(i){ return padL + (i / (CASH_POINTS.length - 1)) * plotW; }
+  function yPos(v){ return padT + (1 - v / maxVal) * plotH; }
+
+  // Gradient for area fill
+  var defs = el('defs', {}, svg);
+  var grad = el('linearGradient', {id:'cashAreaGrad', x1:'0', y1:'0', x2:'0', y2:'1'}, defs);
+  el('stop', {offset:'0%', 'stop-color':'#B94427', 'stop-opacity':'0.26'}, grad);
+  el('stop', {offset:'100%', 'stop-color':'#B94427', 'stop-opacity':'0.02'}, grad);
+
+  // Horizontal grid lines
+  [0, 150000, 300000, 450000, 600000].forEach(function(val){
+    var y = yPos(val);
+    el('line', {x1:padL, y1:y, x2:W-padR, y2:y, stroke:'#E2D6C3', 'stroke-width':'1', 'stroke-dasharray': val===0 ? '' : '4 4'}, svg);
+    var t = el('text', {x:padL-10, y:y+4, 'text-anchor':'end', fill:'#63584C', 'font-size':'11', 'font-weight':'600'}, svg);
+    t.textContent = val===0 ? '0' : (val/1000) + 'K';
+  });
+
+  // Total asset (cash + 250K land) dashed reference line from B23 onward
+  var totalPts = [];
+  CASH_POINTS.forEach(function(p, i){
+    if(p.land > 0){
+      totalPts.push(xPos(i).toFixed(1) + ',' + yPos(p.cash + p.land).toFixed(1));
+    }
+  });
+  if(totalPts.length > 1){
+    el('polyline', {
+      points: totalPts.join(' '),
+      fill: 'none',
+      stroke: '#3F5A2A',
+      'stroke-width': '2.4',
+      'stroke-dasharray': '6 5'
+    }, svg);
+    var landNote = el('text', {x:xPos(5)+8, y:yPos(381700)-10, fill:'#3F5A2A', 'font-size':'11', 'font-weight':'700'}, svg);
+    landNote.textContent = 'Nakit + 250K Arazi';
+  }
+
+  // Cash line & area path
+  var lineCoords = CASH_POINTS.map(function(p, i){ return xPos(i).toFixed(1) + ',' + yPos(p.cash).toFixed(1); });
+  var areaD = 'M ' + xPos(0).toFixed(1) + ',' + yPos(0).toFixed(1) + ' L ' + lineCoords.join(' L ') + ' L ' + xPos(CASH_POINTS.length-1).toFixed(1) + ',' + yPos(0).toFixed(1) + ' Z';
+  el('path', {d:areaD, fill:'url(#cashAreaGrad)'}, svg);
+  el('polyline', {points:lineCoords.join(' '), fill:'none', stroke:'#B94427', 'stroke-width':'3.2', 'stroke-linejoin':'round', 'stroke-linecap':'round'}, svg);
+
+  // Interactive points
+  var ptNodes = [];
+  function selectCashPoint(idx){
+    var p = CASH_POINTS[idx];
+    ptNodes.forEach(function(g, i){ g.classList.toggle('is-active', i === idx); });
+    document.getElementById('roTitle').textContent = p.title;
+    document.getElementById('roDesc').textContent = p.desc;
+    document.getElementById('roCash').textContent = fmtTL(p.cash);
+    document.getElementById('roExtra').textContent = p.extra;
+  }
+
+  CASH_POINTS.forEach(function(p, i){
+    var cx = xPos(i), cy = yPos(p.cash);
+    var g = el('g', {'class':'chart-pt' + (i===CASH_POINTS.length-1 ? ' is-active' : ''), role:'button', tabindex:'0', 'aria-label': p.title + ' — ' + fmtTL(p.cash)}, svg);
+    el('circle', {'class':'pt-halo', cx:cx, cy:cy, r:'14'}, g);
+    el('circle', {'class':'pt-dot', cx:cx, cy:cy, r:'5.5'}, g);
+    // Invisible larger hit target for touch
+    el('circle', {cx:cx, cy:cy, r:'18', fill:'transparent'}, g);
+    // Value mini-label (put below dot on deep valleys so steep line never touches text)
+    var valley = (p.id === 'B17' || p.id === 'B23');
+    var vLbl = el('text', {'class':'chart-pt-label', x:cx, y: valley ? cy + 20 : cy - 12}, g);
+    vLbl.textContent = fmtK(p.cash);
+    // X-axis label
+    var xLbl = el('text', {'class':'chart-pt-label', x:cx, y:H - 14}, g);
+    xLbl.textContent = p.label;
+
+    g.addEventListener('mouseenter', function(){ selectCashPoint(i); });
+    g.addEventListener('click', function(){ selectCashPoint(i); });
+    g.addEventListener('keydown', function(e){
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); selectCashPoint(i); }
+    });
+    ptNodes.push(g);
+  });
+  selectCashPoint(CASH_POINTS.length - 1);
+
+  /* 2. KÖY MEKÂN HARİTASI VERİSİ */
+  var LOCATIONS = {
+    ev: {
+      title: 'Mavi Kapılı Ev',
+      sub: 'Durak 1 / 5 · Murat & Zeynep\'in Kiralık Evi',
+      story: '40 yıllık beyaz sıvalı taş ev, yıpranmış mavi ahşap kapı ve akşam hesabının tutulduğu kahvaltı masası. B1\'de şehri bırakıp buraya yerleştiler, B2\'de 500 bin TL\'lik kasa defterini açtılar, B21\'de donan kuzuyu soba başında kurtardılar, B31\'de 40 sobayı bu avluya dizdiler.',
+      chars: ['Murat', 'Zeynep'],
+      eps: ['B1', 'B2', 'B21', 'B31']
+    },
+    ahir: {
+      title: 'Pınar\'ın Ahırı',
+      sub: 'Durak 2 / 5 · İlk Sürünün Kışladığı Taş Ahır',
+      story: 'Komşu Pınar\'ın taş duvarlı avlusu ve kiremit çatılı ahırı. B11\'de ilk 15 koyun buradan alındı; B12\'de sürü kaçtı, B14\'te ilk kuzu zor doğumla kurtuldu, B19\'da kar yüküyle ahırın kirişi çatlayınca kendi toprağına geçiş yolculuğu başladı.',
+      chars: ['Pınar', 'Murat', 'Zeynep', 'Ato'],
+      eps: ['B11', 'B12', 'B14', 'B19']
+    },
+    yamac: {
+      title: 'Gülsüm Teyze\'nin Yamaç Evi',
+      sub: 'Durak 3 / 5 · Dere Vadisine Bakan Yamaç',
+      story: 'Dere boyundaki 5 dönüm arazinin eski sahibi Gülsüm Teyze\'nin evi. B22\'de tarla kaporası burada verildi, B23\'te kilerden çıkardığı kablo makarasıyla vadide yıllar sonra ilk ışık yandı, B30\'da imece kazanı kaynadı, B31\'de soba külüyle buzlu yol açıldı.',
+      chars: ['Gülsüm Teyze', 'Zeynep', 'Murat'],
+      eps: ['B22', 'B23', 'B30', 'B31']
+    },
+    agil: {
+      title: 'Dere Boyu 5 Dönüm & Taş Ağıl',
+      sub: 'Durak 4 / 5 · Kendi Toprağımız (250.000 TL)',
+      story: 'B23\'te sürü buzlu patikadan fenerle indirildi ve ısıtıcı/kamera kuruldu. B27\'de çitin dışına kurt geldi; B28–B29\'da Karabaş nöbete geçip yeni kuzuyu korudu, sürü 28 başa ulaştı; B30\'da köy imecesiyle ağıl 40 başlık oldu.',
+      chars: ['Karabaş', 'Ato', 'Sürü (28 baş)', 'Murat', 'Zeynep'],
+      eps: ['B23', 'B27', 'B28', 'B29', 'B30']
+    },
+    yol: {
+      title: 'Köy Yolu & İlçe Pazarı / Mandıra',
+      sub: 'Durak 5 / 5 · Ticaret ve Süt Ortaklığı Hattı',
+      story: 'B4–B7\'de 600 kg ve 2 ton domates Kadir Abi\'ye taşındı, B8\'de İzmir yolunda Göktaş Oto Lastik yetişti, B18\'de 20 koyun pazarda satıldı, B24–B26\'da Sabri Amca\'yla günlük süt ortaklığı doğdu, B31\'de kapanan sobacıdan 40 soba alındı.',
+      chars: ['Sabri Amca', 'Kadir Abi', 'Nuri Amca', 'Cafer Amca'],
+      eps: ['B4', 'B7', 'B8', 'B18', 'B24', 'B26', 'B31']
+    }
+  };
+
+  function selectLocation(key){
+    var loc = LOCATIONS[key];
+    if(!loc) return;
+    document.querySelectorAll('.map-tab').forEach(function(btn){
+      var active = btn.getAttribute('data-loc') === key;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('.loc-pin').forEach(function(pin){
+      pin.classList.toggle('is-active', pin.getAttribute('data-loc') === key);
+    });
+    document.getElementById('locTitle').textContent = loc.title;
+    document.getElementById('locSub').textContent = loc.sub;
+    document.getElementById('locStory').textContent = loc.story;
+
+    var charsEl = document.getElementById('locChars');
+    charsEl.innerHTML = '<span class="meta-label">Karakterler:</span>' + loc.chars.map(function(c){
+      return '<span class="char-pill">' + c + '</span>';
+    }).join('');
+
+    var epsEl = document.getElementById('locEps');
+    epsEl.innerHTML = '<span class="meta-label">Kilit bölümler:</span>' + loc.eps.map(function(epId){
+      return '<button type="button" class="ep-chip" data-jump="' + epId + '">' + epId + ' ↓</button>';
+    }).join('');
+
+    epsEl.querySelectorAll('[data-jump]').forEach(function(btn){
+      btn.addEventListener('click', function(){ jumpToEpisode(btn.getAttribute('data-jump')); });
+    });
+    notifyHeight();
+  }
+
+  document.querySelectorAll('.map-tab, .loc-pin').forEach(function(node){
+    node.addEventListener('click', function(){ selectLocation(node.getAttribute('data-loc')); });
+    node.addEventListener('keydown', function(e){
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); selectLocation(node.getAttribute('data-loc')); }
+    });
+  });
+
+  /* 3. TÜM 33 BÖLÜM VERİSİ (doğrulanmış kaynaklardan) */
+  var IG_REELS_ALL = 'https://www.instagram.com/koy.piyasasi/reels/';
+  var EPISODES = [
+    { id:'B1',  badge:'BÖLÜM 1',  era:'era1', eraLabel:'İlk Ticaretler', title:'Şehri Bıraktık, Köye Geldik!', summary:'Murat ile Zeynep 500.000 TL kurgusal sermayeyle Çınarlı Köyü\'ne taşınır; eski mavi kapılı evi ve boş ağılı görüp yeni hayata adım atarlar.', cash:'500.000 TL', views:'1,97 Mn', viewsNum:1970000, url:'https://www.instagram.com/reel/DgA3DtOJQF1/' },
+    { id:'B2',  badge:'BÖLÜM 2',  era:'era1', eraLabel:'İlk Ticaretler', title:'500 Bin Lira Bize Yetecek mi?', summary:'Ev sahibi hayvanları götürmüştür, kümes onarım ister. 162.000 TL masraf planı çıkarılır ve köyden ürün alıp ilçede satma fikri doğar.', cash:'500.000 TL', url:'https://www.instagram.com/reel/DgCnSnKJIk0/' },
+    { id:'B3',  badge:'BÖLÜM 3',  era:'era1', eraLabel:'İlk Ticaretler', title:'Kümes mi, Kuzu mu?', summary:'İlçe pazarında fiyat ve satıcı düzeni araştırılır. Murat ilk pazarlığa girer; bölüm sonunda kümes mi kuzu mu sorusunda yön kuzu olur.', cash:'500.000 TL', url:'https://www.instagram.com/reel/DgFHyZVpYE5/' },
+    { id:'B4',  badge:'BÖLÜM 4',  era:'era1', eraLabel:'İlk Ticaretler', title:'600 Kilo Domates!', summary:'İlk büyük ticarete hazırlık: 600 kg domates kilosu 35 TL\'den (21.000 TL) alınır ve ilçe pazarında 70 TL\'den satışa çıkılır.', cash:'479.000 TL', url:'https://www.instagram.com/reel/DgF7whrJvrj/' },
+    { id:'B5',  badge:'BÖLÜM 5',  era:'era1', eraLabel:'İlk Ticaretler', title:'İlk Pazarımız', summary:'300 kg domates tezgahta 70 TL\'den, kalan 300 kg lokanta sahibi Kadir Abi\'ye 50 TL\'den satılır. Kadir Abi "Yarın iki ton?" diye sorar.', cash:'536.000 TL', url:'https://www.instagram.com/reel/DgIXd0HoSJ8/' },
+    { id:'B6',  badge:'BÖLÜM 6',  era:'era1', eraLabel:'İlk Ticaretler', title:'Yarına 2 Ton!', summary:'Kadir Abi 2 tonu 45 TL/kg\'dan bağlar ve %30 kapora verir; seracıdan kilosu 30 TL\'ye alınan 2 ton domates kamyonete yüklenir.', cash:'503.000 TL', url:'https://www.instagram.com/reel/DgNhG9II7li/' },
+    { id:'B7',  badge:'BÖLÜM 7',  era:'era1', eraLabel:'İlk Ticaretler', title:'Lastik Patladı!', summary:'Teslim sabahı lastik patlar, 3 kasa ezilir ama Murat saklamaz. Kadir Abi ödemeyi tamamlar ve her hafta faturalı 2 ton teklif eder.', cash:'404.000 TL', url:'https://www.instagram.com/reel/DgPwXmzIakq/' },
+    { id:'B8',  badge:'BÖLÜM 8',  era:'era1', eraLabel:'İlk Ticaretler · #reklam', title:'İzmir Yolunda (Göktaş Oto Lastik)', summary:'Kamyonette 9 koyunla İzmir yolundayken lastik patlar, yedek yoktur. Göktaş Oto Lastik 7/24 yol yardımı yolda lastiği değiştirir.', views:'285 B', viewsNum:284581, url:'https://www.instagram.com/reel/DgS2RZiIDC8/' },
+    { id:'B9',  badge:'BÖLÜM 9',  era:'era1', eraLabel:'İlk Ticaretler', title:'Ato Satılık Değil!', summary:'Koyun ve kuzu satışının ardından kimsenin istemediği koç Ato\'nun kaderi izleyicilere sorulur.', cash:'442.000 TL', voteQ:'Ato kalsın mı, satılsın mı?', voteW:'Ato kaldı', url:'https://www.instagram.com/reel/DgVdt57tF6W/' },
+    { id:'B10', badge:'BÖLÜM 10', era:'era1', eraLabel:'İlk Ticaretler', title:'Boş Dönmek Yok!', summary:'Dönüş yolunda zeytinyağı ticareti yapılır; kasa 534.400 TL ile ilk dönemin zirvesine ulaşır.', cash:'534.400 TL', url:'https://www.instagram.com/reel/DgXslSltZxz/' },
+    { id:'ARA', badge:'ARA BÖLÜM', era:'era2', eraLabel:'Kanon Dışı Kısa Bölüm', special:true, title:'Terlik Konuştu! ("Duktur yok mu?")', summary:'Kısa köy molası: evdeki beklenmedik hamam böceği telaşı esprili bir terlik operasyonuyla çözülür.', url:'https://www.instagram.com/reel/DgcQsrJoZV_/' },
+    { id:'B11', badge:'BÖLÜM 11', era:'era2', eraLabel:'Kış & Sürü', title:'On Beş Koyun', summary:'Komşu Pınar\'dan 15 koyun alınarak hayvancılığa gerçek adım atılır. Pınar dedesinden kalma plakçaları ikiliye hediye eder.', cash:'351.400 TL', url:'https://www.instagram.com/reel/DgdCsT5MjUI/' },
+    { id:'B12', badge:'BÖLÜM 12', era:'era2', eraLabel:'Kış & Sürü', title:'Sürü Kaçtı!', summary:'15 koyunla hayvancılığa başlayan ikiliyi ilk günden köyün zorlu gerçekleri karşılar; kaçan sürünün peşinde komşu Cafer Amca sahneye girer.', cash:'336.400 TL', views:'2,51 Mn', viewsNum:2510000, url:'https://www.instagram.com/reel/DgfpvL_s3qH/' },
+    { id:'B13', badge:'BÖLÜM 13', era:'era2', eraLabel:'Kış & Sürü', title:'Saçağın Altı', summary:'Cafer Amca\'nın eski ahırını almaktan vazgeçilir. Sürüye yer açmak için dışarı çıkarılan kışlık saman balyaları yağmurda damın altında ıslanır.', cash:'336.000 TL', url:'https://www.instagram.com/reel/DgiOB9yIIW5/' },
+    { id:'B14', badge:'BÖLÜM 14', era:'era2', eraLabel:'Kış & Sürü', title:'İlk Kuzu', summary:'Pınar\'ın ahırında bir koyun kuzuyu çıkaramaz, veteriner yolda kalır. Pınar\'la birlikte ilk kuzu kurtarılır, biriken borçlar ödenir.', cash:'307.500 TL', voteQ:'Sürüyü satalım mı, tutalım mı?', voteW:'TUT', url:'https://www.instagram.com/reel/DglA2zsMJmY/' },
+    { id:'B15', badge:'BÖLÜM 15', era:'era2', eraLabel:'Kış & Sürü', title:'Kamyon Yolda Kaldı', summary:'İlk don gecesinde ilçeden toptan odun alınır; buzlu yokuşta geri kayan kamyonet zincirle çıkarılır, odun köyde satılır.', cash:'338.500 TL', url:'https://www.instagram.com/reel/Dgnj66ZIrM6/' },
+    { id:'B16', badge:'BÖLÜM 16', era:'era2', eraLabel:'Kış & Sürü', title:'Zeynep Tek Başına', summary:'Murat hasta yatarken Zeynep, Pınar\'dan aldığı yoğurt ve peyniri tek başına satar ve ilk düzenli siparişi bağlar.', cash:'352.000 TL', url:'https://www.instagram.com/reel/DgqDv-Ws9lt/' },
+    { id:'B17', badge:'BÖLÜM 17', era:'era2', eraLabel:'Kış & Sürü', title:'Ucuzun Ağzına Bakılır', summary:'Kar bastırırken Nuri Amca\'nın ağılı çöker. Pınar\'ın ağız kontrolüyle 10 genç gebe ve 10 kart koyun toplam 240.000 TL\'ye alınır.', cash:'112.000 TL', url:'https://www.instagram.com/reel/DgsiX0Qo1Rp/' },
+    { id:'B18', badge:'BÖLÜM 18', era:'era2', eraLabel:'Kış & Sürü', title:'Sözüm Söz', summary:'Pazarda alıcı kart koyunları sorunca Murat doğruyu söyler; 20 koyun 320.000 TL\'ye satılır ve "Kendi Evimiz" hedef çubuğu büyür.', cash:'426.000 TL', views:'2,53 Mn', viewsNum:2530000, url:'https://www.instagram.com/reel/Dgxr2hMIcf5/' },
+    { id:'B19', badge:'BÖLÜM 19', era:'era2', eraLabel:'Kış & Sürü', title:'Ahırın Kirişi Çatladı', summary:'Kar altında Pınar\'ın ahırının kirişi çatlar; sürü çıkarılır ve 6.000 TL\'lik geçici dikme vurulur. Pınar ahırı baharda boşaltacaktır.', cash:'420.000 TL', voteQ:'Kazanamazsak: sürüden mi, evden mi?', voteW:'EVDEN', url:'https://www.instagram.com/reel/Dg0NasAoU7c/' },
+    { id:'B20', badge:'BÖLÜM 20', era:'era3', eraLabel:'Kendi Toprağımız', title:'Kapıda Kalan Süt', summary:'Kar köy yolunu kapatınca komşuların sütü alınıp peynir yapılır. Kazanılacak para yeni ağıl ve gelecek için ayrılır.', cash:'400.000 TL', voteQ:'Peyniri SAT ya da BEKLET', voteW:'SAT', url:'https://www.instagram.com/reel/Dg2xGugokNK/' },
+    { id:'B21', badge:'BÖLÜM 21', era:'era3', eraLabel:'Kendi Toprağımız', title:'Donmuş Suluk', summary:'Peynirler satılır (+67.500 TL) ama eksi on sekizde suluk donar; Sabri Amca gece bekçisi olur. "Kiralık eve yatırım yok, önce kendi toprağımız" kararı alınır.', cash:'466.300 TL', voteQ:'Tarla seçimi: YAKIN ya da UCUZ', voteW:'YAKIN', url:'https://www.instagram.com/reel/Dg7_gjpN49J/' },
+    { id:'B22', badge:'BÖLÜM 22', era:'era3', eraLabel:'Kendi Toprağımız', title:'Uzaksa Uzak', summary:'Yakın tarla ilçeli alıcıya gidince Zeynep kasayı bitirmez; Gülsüm Teyze\'nin dere boyundaki 5 dönüm arazisine 25.000 TL kapora verilir.', cash:'441.300 TL', url:'https://www.instagram.com/reel/DhBB9jHNjNJ/' },
+    { id:'B23', badge:'BÖLÜM 23', era:'era3', eraLabel:'Kendi Toprağımız', title:'Kendi Toprağına Yürüyüş', summary:'Tapu alınır; sürü buzlu patikadan Pınar ve Cafer Amca\'yla dere boyuna indirilir. Gülsüm Teyze\'nin kablo makarasıyla taş ağılda ilk ışık ve ısıtıcı yanar.', cash:'131.700 TL + 250K arazi', voteQ:'Pınar\'a teşekkür: KUZU ya da PARA', voteW:'KUZU', url:IG_REELS_ALL },
+    { id:'B24', badge:'BÖLÜM 24', era:'era4', eraLabel:'Süt & Karabaş', title:'Sabri Amca\'nın Ekmeği', summary:'İlçeli mandıracı köyün sütünü haftada 10.000 TL\'ye Murat\'a teklif eder. Murat "ekmeğini elinden almam" deyip teklifi reddeder.', cash:'131.700 TL', voteQ:'Sabri Amca\'ya: ANLAT ya da SUS', voteW:'ANLAT', url:IG_REELS_ALL },
+    { id:'B25', badge:'BÖLÜM 25', era:'era4', eraLabel:'Süt & Karabaş', title:'Avluda Kalan Süt', summary:'Mandıracı yeni şoföre geçince Pınar ve komşular yabancıya süt vermez. Sabri Amca\'nın avlusunda 8 güğüm (320 L) süt kesilme riskiyle kalır.', cash:'131.700 TL', voteQ:'8 güğüm süt: İLÇE ya da PEYNİR', voteW:'İLÇE', url:IG_REELS_ALL },
+    { id:'B26', badge:'BÖLÜM 26', era:'era4', eraLabel:'Süt & Karabaş', title:'Sekizinci Güğüm', summary:'Kesilen 8. güğümü saklamayan Sabri Amca ("O güğüm benim") 7 sağlam güğümü kurtarır. İlçe mandırası her sabah süt ister ve ortaklık başlar.', cash:'134.740 TL', views:'3,63 Mn · Rekor', viewsNum:3630000, voteQ:'Süt işi: KİRA ya da ORTAK', voteW:'ORTAK', url:IG_REELS_ALL },
+    { id:'B27', badge:'BÖLÜM 27', era:'era4', eraLabel:'Süt & Karabaş', title:'Çitin Dışında', summary:'Murat ilk süt turundayken dere boyunda yalnız kalan Zeynep\'in karşısına boz kurt çıkar. Sabri Amca\'nın kornasıyla kurt çekilir ama gece izi kapıya gelir.', cash:'134.740 TL', voteQ:'Kurda karşı: KÖPEK ya da ÇİT', voteW:'KÖPEK', url:IG_REELS_ALL },
+    { id:'B28', badge:'BÖLÜM 28', era:'era4', eraLabel:'Süt & Karabaş', title:'Karabaş\'ın İlk Gecesi', summary:'İlk süt ortaklığı payı gelir; Nuri Amca\'nın çoban köpeği Karabaş alınır. Kurt gece yeniden inince bağlı ip sürünün uzak köşesine yetişmez.', cash:'116.260 TL', views:'1,24 Mn TikTok', viewsNum:1240000, voteQ:'Karabaş: BAĞLI ya da SERBEST', voteW:'SERBEST', url:IG_REELS_ALL },
+    { id:'B29', badge:'BÖLÜM 29', era:'era4', eraLabel:'Süt & Karabaş', title:'Yirmi Sekizinci', summary:'İpi çözülen Karabaş yeni doğan kuzuyu koynunda korur. 21 günlük süt geliri birikir (+31.920 TL), sürü 28 başa ulaşır ve 24 başlık ağıl dar gelir.', cash:'148.180 TL', views:'2,46 Mn', viewsNum:2460000, voteQ:'Ağıl için: BÜYÜT ya da SAT', voteW:'BÜYÜT', url:IG_REELS_ALL },
+    { id:'50K', badge:'50K ÖZEL', era:'era4', eraLabel:'Kanon Dışı Kutlama', special:true, title:'50 Bin Kişilik Hazırlık', summary:'Murat 50 bin misafir geliyor diye köyü tek çaydanlıkla ikram telaşına sokar. Çay yetmese de iki kişiden koca bir köy olunur.', url:IG_REELS_ALL },
+    { id:'B30', badge:'BÖLÜM 30', era:'era4', eraLabel:'Süt & Karabaş', title:'İmece', summary:'Karlı yokuşta direk çatlayınca Sabri Amca, Pınar, Nuri Amca ve komşular imeceyle malzemeyi indirir. Ağıl 40 başlık olur; Pınar 6 koyununa yer sorar.', cash:'99.180 TL (%34,9)', voteQ:'Pınar\'ın 6 koyunu: HATIR ya da PARA', voteW:'HATIR', url:IG_REELS_ALL },
+    { id:'B31', badge:'BÖLÜM 31', era:'era4', eraLabel:'Süt & Karabaş · Son Bölüm', title:'Kırk Soba', summary:'Pınar\'ın 6 koyunu bedava ağıla yerleşir. Kapanan sobacıdan 40 soba alınır (−80.000 TL), 14 eksik ızgara ve mazotla kasa 13.180 TL\'ye iner; nalbur toptan 124.000 TL teklif eder.', cash:'13.180 TL (%26,3)', voteQ:'40 soba için aktif oylama:', voteW:'TANE / TOPTAN', voteOpen:true, url:'https://www.instagram.com/reel/DhnoHYUIEBR/' }
+  ];
+
+  var currentFilter = 'all';
+  var currentQuery = '';
+  var newestFirst = false;
+
+  var gridEl = document.getElementById('epGrid');
+  var emptyEl = document.getElementById('emptyState');
+  var countEl = document.getElementById('countLine');
+  var searchEl = document.getElementById('epSearch');
+  var clearBtn = document.getElementById('searchClear');
+  var sortBtn = document.getElementById('sortToggle');
+
+  function normTR(s){
+    return (s || '').toLocaleLowerCase('tr-TR');
+  }
+
+  function renderEpisodes(){
+    var q = normTR(currentQuery.trim());
+    var list = EPISODES.filter(function(ep){
+      if(currentFilter === 'top'){
+        if(!ep.viewsNum || ep.viewsNum < 1000000) return false;
+      } else if(currentFilter !== 'all'){
+        if(ep.era !== currentFilter) return false;
+      }
+      if(!q) return true;
+      var hay = normTR([ep.id, ep.badge, ep.title, ep.summary, ep.eraLabel, ep.voteQ, ep.voteW, ep.cash].join(' '));
+      return hay.indexOf(q) !== -1;
+    });
+
+    if(currentFilter === 'top'){
+      list.sort(function(a,b){ return (b.viewsNum || 0) - (a.viewsNum || 0); });
+    } else if(newestFirst){
+      list = list.slice().reverse();
+    }
+
+    countEl.textContent = list.length + ' bölüm gösteriliyor' + (currentFilter === 'top' ? ' (izlenmeye göre sıralı)' : '');
+    emptyEl.hidden = list.length > 0;
+    gridEl.hidden = list.length === 0;
+
+    gridEl.innerHTML = list.map(function(ep){
+      var badges = '<span class="ep-num">' + ep.badge + '</span>';
+      if(ep.views) badges += '<span class="ep-views">' + ep.views + '</span>';
+      if(ep.cash) badges += '<span class="ep-cash">' + ep.cash + '</span>';
+
+      var voteHtml = '';
+      if(ep.voteW){
+        voteHtml = '<div class="ep-vote' + (ep.voteOpen ? ' is-open' : '') + '">'
+          + '<span>' + ep.voteQ + '</span>'
+          + '<strong>' + ep.voteW + '</strong>'
+          + '</div>';
+      }
+
+      return '<article class="ep-card' + (ep.special ? ' is-special' : '') + '" id="ep-' + ep.id + '">'
+        + '<div style="display:grid;gap:9px">'
+        +   '<div class="ep-head"><div class="ep-badges">' + badges + '</div></div>'
+        +   '<h3 class="ep-title">' + ep.title + '</h3>'
+        +   '<p class="ep-summary">' + ep.summary + '</p>'
+        +   voteHtml
+        + '</div>'
+        + '<div class="ep-foot">'
+        +   '<span class="ep-era">' + ep.eraLabel + '</span>'
+        +   '<a class="ep-watch" href="' + ep.url + '" target="_blank" rel="noopener">Instagram\'da İzle ↗</a>'
+        + '</div>'
+        + '</article>';
+    }).join('');
+
+    notifyHeight();
+  }
+
+  function jumpToEpisode(epId){
+    // Ensure the episode is visible
+    var target = document.getElementById('ep-' + epId);
+    if(!target){
+      currentFilter = 'all';
+      currentQuery = '';
+      searchEl.value = '';
+      clearBtn.hidden = true;
+      document.querySelectorAll('.filter-btn').forEach(function(b){
+        b.classList.toggle('is-active', b.getAttribute('data-filter') === 'all');
+      });
+      renderEpisodes();
+      target = document.getElementById('ep-' + epId);
+    }
+    if(target){
+      document.querySelectorAll('.ep-card.is-highlight').forEach(function(c){ c.classList.remove('is-highlight'); });
+      target.classList.add('is-highlight');
+      target.scrollIntoView({behavior:'smooth', block:'center'});
+      setTimeout(function(){ target.classList.remove('is-highlight'); }, 2400);
+    }
+  }
+
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      currentFilter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.toggle('is-active', b === btn); });
+      renderEpisodes();
+    });
+  });
+
+  // Search input
+  searchEl.addEventListener('input', function(){
+    currentQuery = searchEl.value;
+    clearBtn.hidden = !currentQuery;
+    renderEpisodes();
+  });
+  clearBtn.addEventListener('click', function(){
+    currentQuery = '';
+    searchEl.value = '';
+    clearBtn.hidden = true;
+    searchEl.focus();
+    renderEpisodes();
+  });
+
+  // Sort toggle
+  sortBtn.addEventListener('click', function(){
+    newestFirst = !newestFirst;
+    sortBtn.setAttribute('aria-pressed', newestFirst ? 'true' : 'false');
+    sortBtn.textContent = newestFirst ? 'Sıra: B31 → B1' : 'Sıra: B1 → B31';
+    renderEpisodes();
+  });
+
+  // Reset empty state
+  document.getElementById('resetFilters').addEventListener('click', function(){
+    currentFilter = 'all';
+    currentQuery = '';
+    searchEl.value = '';
+    clearBtn.hidden = true;
+    document.querySelectorAll('.filter-btn').forEach(function(b){
+      b.classList.toggle('is-active', b.getAttribute('data-filter') === 'all');
+    });
+    renderEpisodes();
+  });
+
+  // Quick catch-up cards
+  document.querySelectorAll('.quick-card[data-jump]').forEach(function(card){
+    card.addEventListener('click', function(){ jumpToEpisode(card.getAttribute('data-jump')); });
+    card.addEventListener('keydown', function(e){
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); jumpToEpisode(card.getAttribute('data-jump')); }
+    });
+  });
+
+  /* 4. IFRAME YÜKSEKLİK SENKRONİZASYONU (index.html ile birebir uyumlu) */
+  function notifyHeight(){
+    if(window.parent !== window){
+      requestAnimationFrame(function(){
+        var h = Math.ceil(document.body.getBoundingClientRect().height);
+        if(Math.abs(window.innerHeight - h) < 60){
+          document.documentElement.style.overflow = 'hidden';
+        }
+        window.parent.postMessage({kitHeight: h}, '*');
+      });
+    }
+  }
+
+  // Initial render
+  selectLocation('ev');
+  renderEpisodes();
+
+  if(window.parent !== window){
+    var send = function(){
+      var h = Math.ceil(document.body.getBoundingClientRect().height);
+      if(Math.abs(window.innerHeight - h) < 60){
+        document.documentElement.style.overflow = 'hidden';
+      }
+      window.parent.postMessage({kitHeight: h}, '*');
+    };
+    window.addEventListener('resize', send);
+    if(window.ResizeObserver){ new ResizeObserver(send).observe(document.body); }
+    window.addEventListener('load', send);
+    setTimeout(send, 1000);
+    setTimeout(send, 3000);
+  }
+})();
+</script>
+</body>
+</html>
