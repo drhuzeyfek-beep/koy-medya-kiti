@@ -175,8 +175,11 @@ section{display:grid;gap:16px;min-width:0}
 .catchup-head h2{font-size:1.2rem;color:var(--olive)}
 .catchup-grid{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:1fr;
   gap:10px;
+}
+@media (min-width:520px){
+  .catchup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .quick-card{
   position:relative;
@@ -400,11 +403,23 @@ section{display:grid;gap:16px;min-width:0}
   border:1px solid var(--line);
   border-radius:16px;
   padding:12px 10px 8px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
 }
 .chart-svg{
   width:100%;
+  min-width:620px;
   height:auto;
   overflow:visible;
+}
+.scroll-hint{
+  font-size:.78rem;
+  color:var(--muted);
+  font-weight:600;
+  text-align:center;
+}
+@media (min-width:680px){
+  .scroll-hint{display:none}
 }
 .chart-pt{cursor:pointer}
 .chart-pt .pt-halo{
@@ -536,10 +551,13 @@ section{display:grid;gap:16px;min-width:0}
   background:#F3EFE2;
   border:1px solid var(--line);
   border-radius:16px;
-  overflow:hidden;
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
 }
 .village-svg{
   width:100%;
+  min-width:640px;
   height:auto;
   display:block;
 }
@@ -670,7 +688,7 @@ section{display:grid;gap:16px;min-width:0}
   align-items:start;
 }
 .char-avatar{
-  width:40px;height:40px;
+  width:46px;height:46px;
   border-radius:12px;
   display:grid;place-items:center;
   font-family:var(--display);
@@ -678,7 +696,28 @@ section{display:grid;gap:16px;min-width:0}
   font-size:1rem;
   color:#fff;
   flex:0 0 auto;
+  overflow:hidden;
 }
+.char-avatar img{
+  width:100%;height:100%;object-fit:cover;object-position:center 15%;
+}
+.show-more-wrap{
+  display:flex;
+  justify-content:center;
+  margin-top:6px;
+}
+.show-more-btn{
+  background:var(--olive-soft);
+  color:var(--olive);
+  border:1.5px solid var(--olive);
+  border-radius:12px;
+  padding:11px 22px;
+  font-weight:700;
+  font-size:.92rem;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.show-more-btn:hover{background:var(--olive);color:#fff}
 .char-body{display:grid;gap:3px;min-width:0}
 .char-role{
   font-size:.72rem;
@@ -986,26 +1025,26 @@ section{display:grid;gap:16px;min-width:0}
     <div class="topbar">
       <a class="badge" href="https://www.instagram.com/koy.piyasasi/" target="_blank" rel="noopener">@koy.piyasasi</a>
       <nav class="topnav" aria-label="Sayfa bağlantıları">
-        <a href="./index.html">Medya Kiti</a>
-        <a href="https://koypiyasasi.com/" target="_top">koypiyasasi.com</a>
+        <a href="https://koypiyasasi.com/" target="_top">Medya Kiti</a>
+        <a href="https://koypiyasasi.com/is-birligi/" target="_top">İş Birliği</a>
         <a href="https://www.instagram.com/koy.piyasasi/reels/" target="_blank" rel="noopener">Tüm Reels ↗</a>
       </nav>
     </div>
 
     <div class="hero-copy">
-      <p class="eyebrow">İNTERAKTİF DİZİ REHBERİ · 31 ARALIK 2026</p>
+      <p class="eyebrow">BÖLÜM REHBERİ · 31 ARALIK 2026 İTİBARIYLA</p>
       <h1>Çınarlı Köyü · Hikâye Haritası</h1>
-      <p class="lead">Murat ile Zeynep 500 bin TL ile köye geldi; 31 bölümde neler oldu, kasa nereye gitti, kararları yorumlar nasıl değiştirdi?</p>
+      <p class="lead">Murat ile Zeynep 500 bin TL ile köye geldi; 31 bölümde neler oldu, kasada ne kaldı, kararları yorumlar nasıl değiştirdi?</p>
       <div class="fiction-banner">
         <span class="fiction-dot" aria-hidden="true"></span>
-        <span>Yapay zekâ ile üretilen kurgusal 3D animasyon dizisidir (31 bölüm + 50K Özel + Ara Reels yayında). Dizideki kasa, arazi, fiyat ve kâr rakamları tamamen kurgudur.</span>
+        <span>Yapay zekâ destekli kurgusal 3D animasyon dizisidir (31 bölüm + 50K Özel + Ara Reels). Kasa, arazi ve fiyatlar kurgudur.</span>
       </div>
     </div>
 
     <div class="catchup" aria-labelledby="h-yakala">
       <div class="catchup-head">
-        <h2 id="h-yakala">Yeni misin? 3 Bölümde Yakala</h2>
-        <span class="note">Karta tıkla, haritada o bölüme in — ya da doğrudan Reels'i aç.</span>
+        <h2 id="h-yakala">Yeni misin? 4 Bölümde Yakala</h2>
+        <span class="note">Karta dokun, haritada o bölüme in — ya da doğrudan Reels'i aç.</span>
       </div>
       <div class="catchup-grid">
         <div class="quick-card" role="button" tabindex="0" data-jump="B1">
@@ -1024,7 +1063,7 @@ section{display:grid;gap:16px;min-width:0}
         <div class="quick-card" role="button" tabindex="0" data-jump="B12">
           <div class="quick-top">
             <span class="quick-ep">BÖLÜM 12</span>
-            <span class="quick-metric">2,51 Mn</span>
+            <span class="quick-metric">2,52 Mn</span>
           </div>
           <div class="quick-title">Sürü Kaçtı</div>
           <div class="quick-sub">15 koyunla hayvancılığa adım ve ilk büyük kriz.</div>
@@ -1037,13 +1076,13 @@ section{display:grid;gap:16px;min-width:0}
         <div class="quick-card" role="button" tabindex="0" data-jump="B26">
           <div class="quick-top">
             <span class="quick-ep">BÖLÜM 26</span>
-            <span class="quick-metric">3,63 Mn</span>
+            <span class="quick-metric">3,65 Mn</span>
           </div>
           <div class="quick-title">Kanal Rekoru</div>
           <div class="quick-sub">"O güğüm benim" · Sabri Amca'yla süt ortaklığı doğar.</div>
           <div class="quick-links">
             <span class="quick-jump">Haritada ↓</span>
-            <a class="quick-reel" href="https://www.instagram.com/koy.piyasasi/reels/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Reels ↗</a>
+            <a class="quick-reel" href="https://www.instagram.com/reel/DhQiuo_o9QL/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Reels ↗</a>
           </div>
         </div>
 
@@ -1063,11 +1102,11 @@ section{display:grid;gap:16px;min-width:0}
     </div>
   </header>
 
-  <!-- 2. CANLI KASA & EV HEDEFİ GRAFİĞİ -->
+  <!-- 2. KASADA NE KALDI? -->
   <section aria-labelledby="h-kasa">
     <div>
-      <p class="eyebrow">KURGUSAL KASA VE VARLIK AKIŞI · B1 → B31</p>
-      <h2 id="h-kasa">Canlı Kasa ve "Kendi Evimiz" Hedefi</h2>
+      <p class="eyebrow">31 ARALIK 2026 İTİBARIYLA · B1 → B31</p>
+      <h2 id="h-kasa">Kasada Ne Kaldı? — "Kendi Evimiz" Hedefi</h2>
     </div>
 
     <div class="panel">
@@ -1098,13 +1137,14 @@ section{display:grid;gap:16px;min-width:0}
 
       <div class="chart-wrap">
         <div class="chart-head">
-          <h3>Kasa Yolculuğu (Nakit Dönüm Noktaları)</h3>
+          <h3>Kasa Yolculuğu (B1 → B31)</h3>
           <span class="note">Noktalara dokun veya üzerine gel</span>
         </div>
 
         <div class="chart-svg-box">
           <svg id="cashChart" class="chart-svg" viewBox="0 0 820 278" role="img" aria-label="B1 ile B31 arasındaki nakit kasa değişim grafiği"></svg>
         </div>
+        <p class="scroll-hint">← Grafiği yana kaydırarak tüm bölümleri görebilirsin →</p>
 
         <div class="chart-readout" id="chartReadout" aria-live="polite">
           <div class="readout-main">
@@ -1144,7 +1184,7 @@ section{display:grid;gap:16px;min-width:0}
   <!-- 3. ÇINARLI KÖYÜ İNTERAKTİF MEKÂN & KARAKTER HARİTASI -->
   <section aria-labelledby="h-harita">
     <div>
-      <p class="eyebrow">KÖY REHBERİ · 5 DURAK VE 8 KARAKTER</p>
+      <p class="eyebrow">KÖY REHBERİ · 5 DURAK VE KÖYÜN KARAKTERLERİ</p>
       <h2 id="h-harita">Çınarlı Köyü Mekân ve Karakter Haritası</h2>
     </div>
 
@@ -1315,6 +1355,7 @@ section{display:grid;gap:16px;min-width:0}
           </g>
         </svg>
       </div>
+      <p class="scroll-hint">← Haritayı yana kaydır veya yukarıdaki durak düğmelerine dokun →</p>
 
       <div class="loc-detail" id="locDetail" aria-live="polite">
         <div class="loc-detail-head">
@@ -1330,7 +1371,7 @@ section{display:grid;gap:16px;min-width:0}
         <h3 style="margin-bottom:12px">Çınarlı Köyü Karakterleri</h3>
         <div class="char-grid">
           <article class="char-card">
-            <div class="char-avatar" style="background:#3F5A2A">M</div>
+            <div class="char-avatar" style="background:#3F5A2A"><img src="https://i0.wp.com/koypiyasasi.com/wp-content/uploads/2026/12/murat-portre.png?w=160&ssl=1" alt="Murat"></div>
             <div class="char-body">
               <span class="char-role">Pazarlıkçı · 32</span>
               <h3>Murat</h3>
@@ -1339,7 +1380,7 @@ section{display:grid;gap:16px;min-width:0}
           </article>
 
           <article class="char-card">
-            <div class="char-avatar" style="background:#B94427">Z</div>
+            <div class="char-avatar" style="background:#B94427"><img src="https://i0.wp.com/koypiyasasi.com/wp-content/uploads/2026/12/zeynep-portre.png?w=160&ssl=1" alt="Zeynep"></div>
             <div class="char-body">
               <span class="char-role">Hesaplı · 29</span>
               <h3>Zeynep</h3>
@@ -1379,7 +1420,7 @@ section{display:grid;gap:16px;min-width:0}
             <div class="char-body">
               <span class="char-role">Eski Yetiştirici</span>
               <h3>Nuri Amca</h3>
-              <p class="char-desc">Karda ağılı çökünce 20 koyununu ve Karabaş'ı emanet etti; B30 imecesinde kendi direğini getirdi.</p>
+              <p class="char-desc">Karda ağılı çökünce 20 koyununu (240.000 TL) ve Karabaş'ı (18.000 TL) sattı; B30 imecesinde kendi direğini getirdi.</p>
             </div>
           </article>
 
@@ -1389,6 +1430,15 @@ section{display:grid;gap:16px;min-width:0}
               <span class="char-role">Köy Büyüğü</span>
               <h3>Cafer Amca</h3>
               <p class="char-desc">Buğday, branda ve kış işlerinde deneyimli komşu; sürünün dere boyuna inişinde arkadan omuz verdi.</p>
+            </div>
+          </article>
+
+          <article class="char-card">
+            <div class="char-avatar" style="background:#8A562E">K</div>
+            <div class="char-body">
+              <span class="char-role">Lokanta Sahibi</span>
+              <h3>Kadir Abi</h3>
+              <p class="char-desc">"Önce mal, sonra laf." B5–B7'de domates ticaretiyle güven kuran ilk büyük alıcı; faturasız mal almaz.</p>
             </div>
           </article>
 
@@ -1405,11 +1455,11 @@ section{display:grid;gap:16px;min-width:0}
     </div>
   </section>
 
-  <!-- 4. İNTERAKTİF BÖLÜM HARİTASI -->
+  <!-- 4. HANGİ BÖLÜMDE NE OLDU? -->
   <section id="bolumler" aria-labelledby="h-bolumler">
     <div>
       <p class="eyebrow">TÜM YAYIN ARŞİVİ · B1 → B31 + 50K ÖZEL + ARA REELS</p>
-      <h2 id="h-bolumler">İnteraktif Bölüm Haritası</h2>
+      <h2 id="h-bolumler">Hangi Bölümde Ne Oldu?</h2>
     </div>
 
     <div class="controls">
@@ -1434,6 +1484,9 @@ section{display:grid;gap:16px;min-width:0}
     </div>
 
     <div class="ep-grid" id="epGrid"></div>
+    <div class="show-more-wrap" id="showMoreWrap" hidden>
+      <button type="button" class="show-more-btn" id="showMoreBtn">Tüm bölümleri göster</button>
+    </div>
     <div class="empty-state" id="emptyState" hidden>
       <p><strong>Aramana uyan bölüm bulunamadı.</strong></p>
       <p class="note">Farklı bir kelime dene ya da tüm bölümleri yeniden göster.</p>
@@ -1445,11 +1498,11 @@ section{display:grid;gap:16px;min-width:0}
   <footer class="foot-cta">
     <div>
       <h2>Yeni Bölümde Kararı Sen Ver</h2>
-      <p>Hafta içi 20:00 · Perşembe 20:30 · Hafta sonu 19:00 — yeni bölümler @koy.piyasasi hesabında yayınlanıyor.</p>
+      <p>Haftada 5–6 yeni bölüm · Hafta içi 20:00 · Perşembe 20:30 · Hafta sonu 19:00 — @koy.piyasasi hesabında.</p>
     </div>
     <div class="foot-links">
       <a class="foot-btn foot-btn-gold" href="https://www.instagram.com/koy.piyasasi/" target="_blank" rel="noopener">Instagram'da Takip Et ↗</a>
-      <a class="foot-btn foot-btn-ghost" href="./index.html">Medya Kitine Dön</a>
+      <a class="foot-btn foot-btn-ghost" href="https://koypiyasasi.com/" target="_top">Medya Kitine Dön</a>
     </div>
   </footer>
 </main>
@@ -1661,32 +1714,34 @@ section{display:grid;gap:16px;min-width:0}
     { id:'B10', badge:'BÖLÜM 10', era:'era1', eraLabel:'İlk Ticaretler', title:'Boş Dönmek Yok!', summary:'Dönüş yolunda zeytinyağı ticareti yapılır; kasa 534.400 TL ile ilk dönemin zirvesine ulaşır.', cash:'534.400 TL', url:'https://www.instagram.com/reel/DgXslSltZxz/' },
     { id:'ARA', badge:'ARA BÖLÜM', era:'era2', eraLabel:'Kanon Dışı Kısa Bölüm', special:true, title:'Terlik Konuştu! ("Duktur yok mu?")', summary:'Kısa köy molası: evdeki beklenmedik hamam böceği telaşı esprili bir terlik operasyonuyla çözülür.', url:'https://www.instagram.com/reel/DgcQsrJoZV_/' },
     { id:'B11', badge:'BÖLÜM 11', era:'era2', eraLabel:'Kış & Sürü', title:'On Beş Koyun', summary:'Komşu Pınar\'dan 15 koyun alınarak hayvancılığa gerçek adım atılır. Pınar dedesinden kalma plakçaları ikiliye hediye eder.', cash:'351.400 TL', url:'https://www.instagram.com/reel/DgdCsT5MjUI/' },
-    { id:'B12', badge:'BÖLÜM 12', era:'era2', eraLabel:'Kış & Sürü', title:'Sürü Kaçtı!', summary:'15 koyunla hayvancılığa başlayan ikiliyi ilk günden köyün zorlu gerçekleri karşılar; kaçan sürünün peşinde komşu Cafer Amca sahneye girer.', cash:'336.400 TL', views:'2,51 Mn', viewsNum:2510000, url:'https://www.instagram.com/reel/DgfpvL_s3qH/' },
+    { id:'B12', badge:'BÖLÜM 12', era:'era2', eraLabel:'Kış & Sürü', title:'Sürü Kaçtı!', summary:'15 koyunla hayvancılığa başlayan ikiliyi ilk günden köyün zorlu gerçekleri karşılar; kaçan sürünün peşinde komşu Cafer Amca sahneye girer.', cash:'336.400 TL', views:'2,52 Mn', viewsNum:2515222, url:'https://www.instagram.com/reel/DgfpvL_s3qH/' },
     { id:'B13', badge:'BÖLÜM 13', era:'era2', eraLabel:'Kış & Sürü', title:'Saçağın Altı', summary:'Cafer Amca\'nın eski ahırını almaktan vazgeçilir. Sürüye yer açmak için dışarı çıkarılan kışlık saman balyaları yağmurda damın altında ıslanır.', cash:'336.000 TL', url:'https://www.instagram.com/reel/DgiOB9yIIW5/' },
-    { id:'B14', badge:'BÖLÜM 14', era:'era2', eraLabel:'Kış & Sürü', title:'İlk Kuzu', summary:'Pınar\'ın ahırında bir koyun kuzuyu çıkaramaz, veteriner yolda kalır. Pınar\'la birlikte ilk kuzu kurtarılır, biriken borçlar ödenir.', cash:'307.500 TL', voteQ:'Sürüyü satalım mı, tutalım mı?', voteW:'TUT', url:'https://www.instagram.com/reel/DglA2zsMJmY/' },
+    { id:'B14', badge:'BÖLÜM 14', era:'era2', eraLabel:'Kış & Sürü', title:'İlk Kuzu', summary:'Pınar\'ın ahırında bir koyun kuzuyu çıkaramaz, veteriner yolda kalır. Pınar\'la birlikte ilk kuzu kurtarılır, biriken borçlar ödenir.', cash:'307.500 TL', views:'1,76 Mn', viewsNum:1755762, voteQ:'Sürüyü satalım mı, tutalım mı?', voteW:'TUT', url:'https://www.instagram.com/reel/DglA2zsMJmY/' },
     { id:'B15', badge:'BÖLÜM 15', era:'era2', eraLabel:'Kış & Sürü', title:'Kamyon Yolda Kaldı', summary:'İlk don gecesinde ilçeden toptan odun alınır; buzlu yokuşta geri kayan kamyonet zincirle çıkarılır, odun köyde satılır.', cash:'338.500 TL', url:'https://www.instagram.com/reel/Dgnj66ZIrM6/' },
     { id:'B16', badge:'BÖLÜM 16', era:'era2', eraLabel:'Kış & Sürü', title:'Zeynep Tek Başına', summary:'Murat hasta yatarken Zeynep, Pınar\'dan aldığı yoğurt ve peyniri tek başına satar ve ilk düzenli siparişi bağlar.', cash:'352.000 TL', url:'https://www.instagram.com/reel/DgqDv-Ws9lt/' },
-    { id:'B17', badge:'BÖLÜM 17', era:'era2', eraLabel:'Kış & Sürü', title:'Ucuzun Ağzına Bakılır', summary:'Kar bastırırken Nuri Amca\'nın ağılı çöker. Pınar\'ın ağız kontrolüyle 10 genç gebe ve 10 kart koyun toplam 240.000 TL\'ye alınır.', cash:'112.000 TL', url:'https://www.instagram.com/reel/DgsiX0Qo1Rp/' },
-    { id:'B18', badge:'BÖLÜM 18', era:'era2', eraLabel:'Kış & Sürü', title:'Sözüm Söz', summary:'Pazarda alıcı kart koyunları sorunca Murat doğruyu söyler; 20 koyun 320.000 TL\'ye satılır ve "Kendi Evimiz" hedef çubuğu büyür.', cash:'426.000 TL', views:'2,53 Mn', viewsNum:2530000, url:'https://www.instagram.com/reel/Dgxr2hMIcf5/' },
-    { id:'B19', badge:'BÖLÜM 19', era:'era2', eraLabel:'Kış & Sürü', title:'Ahırın Kirişi Çatladı', summary:'Kar altında Pınar\'ın ahırının kirişi çatlar; sürü çıkarılır ve 6.000 TL\'lik geçici dikme vurulur. Pınar ahırı baharda boşaltacaktır.', cash:'420.000 TL', voteQ:'Kazanamazsak: sürüden mi, evden mi?', voteW:'EVDEN', url:'https://www.instagram.com/reel/Dg0NasAoU7c/' },
+    { id:'B17', badge:'BÖLÜM 17', era:'era2', eraLabel:'Kış & Sürü', title:'Ucuzun Ağzına Bakılır', summary:'Kar bastırırken Nuri Amca\'nın ağılı çöker. Pınar\'ın ağız kontrolüyle 10 genç gebe ve 10 kart koyun toplam 240.000 TL\'ye alınır.', cash:'112.000 TL', views:'1,73 Mn', viewsNum:1728628, url:'https://www.instagram.com/reel/DgsiX0Qo1Rp/' },
+    { id:'B18', badge:'BÖLÜM 18', era:'era2', eraLabel:'Kış & Sürü', title:'Sözüm Söz', summary:'Pazarda alıcı kart koyunları sorunca Murat doğruyu söyler; 20 koyun 320.000 TL\'ye satılır ve "Kendi Evimiz" hedef çubuğu büyür.', cash:'426.000 TL', views:'2,55 Mn', viewsNum:2545731, url:'https://www.instagram.com/reel/Dgxr2hMIcf5/' },
+    { id:'B19', badge:'BÖLÜM 19', era:'era2', eraLabel:'Kış & Sürü', title:'Ahırın Kirişi Çatladı', summary:'Kar altında Pınar\'ın ahırının kirişi çatlar; sürü çıkarılır ve 6.000 TL\'lik geçici dikme vurulur. Pınar ahırı baharda boşaltacaktır.', cash:'420.000 TL', views:'1,05 Mn', viewsNum:1045410, voteQ:'Kazanamazsak: sürüden mi, evden mi?', voteW:'EVDEN', url:'https://www.instagram.com/reel/Dg0NasAoU7c/' },
     { id:'B20', badge:'BÖLÜM 20', era:'era3', eraLabel:'Kendi Toprağımız', title:'Kapıda Kalan Süt', summary:'Kar köy yolunu kapatınca komşuların sütü alınıp peynir yapılır. Kazanılacak para yeni ağıl ve gelecek için ayrılır.', cash:'400.000 TL', voteQ:'Peyniri SAT ya da BEKLET', voteW:'SAT', url:'https://www.instagram.com/reel/Dg2xGugokNK/' },
     { id:'B21', badge:'BÖLÜM 21', era:'era3', eraLabel:'Kendi Toprağımız', title:'Donmuş Suluk', summary:'Peynirler satılır (+67.500 TL) ama eksi on sekizde suluk donar; Sabri Amca gece bekçisi olur. "Kiralık eve yatırım yok, önce kendi toprağımız" kararı alınır.', cash:'466.300 TL', voteQ:'Tarla seçimi: YAKIN ya da UCUZ', voteW:'YAKIN', url:'https://www.instagram.com/reel/Dg7_gjpN49J/' },
-    { id:'B22', badge:'BÖLÜM 22', era:'era3', eraLabel:'Kendi Toprağımız', title:'Uzaksa Uzak', summary:'Yakın tarla ilçeli alıcıya gidince Zeynep kasayı bitirmez; Gülsüm Teyze\'nin dere boyundaki 5 dönüm arazisine 25.000 TL kapora verilir.', cash:'441.300 TL', url:'https://www.instagram.com/reel/DhBB9jHNjNJ/' },
-    { id:'B23', badge:'BÖLÜM 23', era:'era3', eraLabel:'Kendi Toprağımız', title:'Kendi Toprağına Yürüyüş', summary:'Tapu alınır; sürü buzlu patikadan Pınar ve Cafer Amca\'yla dere boyuna indirilir. Gülsüm Teyze\'nin kablo makarasıyla taş ağılda ilk ışık ve ısıtıcı yanar.', cash:'131.700 TL + 250K arazi', voteQ:'Pınar\'a teşekkür: KUZU ya da PARA', voteW:'KUZU', url:IG_REELS_ALL },
-    { id:'B24', badge:'BÖLÜM 24', era:'era4', eraLabel:'Süt & Karabaş', title:'Sabri Amca\'nın Ekmeği', summary:'İlçeli mandıracı köyün sütünü haftada 10.000 TL\'ye Murat\'a teklif eder. Murat "ekmeğini elinden almam" deyip teklifi reddeder.', cash:'131.700 TL', voteQ:'Sabri Amca\'ya: ANLAT ya da SUS', voteW:'ANLAT', url:IG_REELS_ALL },
-    { id:'B25', badge:'BÖLÜM 25', era:'era4', eraLabel:'Süt & Karabaş', title:'Avluda Kalan Süt', summary:'Mandıracı yeni şoföre geçince Pınar ve komşular yabancıya süt vermez. Sabri Amca\'nın avlusunda 8 güğüm (320 L) süt kesilme riskiyle kalır.', cash:'131.700 TL', voteQ:'8 güğüm süt: İLÇE ya da PEYNİR', voteW:'İLÇE', url:IG_REELS_ALL },
-    { id:'B26', badge:'BÖLÜM 26', era:'era4', eraLabel:'Süt & Karabaş', title:'Sekizinci Güğüm', summary:'Kesilen 8. güğümü saklamayan Sabri Amca ("O güğüm benim") 7 sağlam güğümü kurtarır. İlçe mandırası her sabah süt ister ve ortaklık başlar.', cash:'134.740 TL', views:'3,63 Mn · Rekor', viewsNum:3630000, voteQ:'Süt işi: KİRA ya da ORTAK', voteW:'ORTAK', url:IG_REELS_ALL },
-    { id:'B27', badge:'BÖLÜM 27', era:'era4', eraLabel:'Süt & Karabaş', title:'Çitin Dışında', summary:'Murat ilk süt turundayken dere boyunda yalnız kalan Zeynep\'in karşısına boz kurt çıkar. Sabri Amca\'nın kornasıyla kurt çekilir ama gece izi kapıya gelir.', cash:'134.740 TL', voteQ:'Kurda karşı: KÖPEK ya da ÇİT', voteW:'KÖPEK', url:IG_REELS_ALL },
-    { id:'B28', badge:'BÖLÜM 28', era:'era4', eraLabel:'Süt & Karabaş', title:'Karabaş\'ın İlk Gecesi', summary:'İlk süt ortaklığı payı gelir; Nuri Amca\'nın çoban köpeği Karabaş alınır. Kurt gece yeniden inince bağlı ip sürünün uzak köşesine yetişmez.', cash:'116.260 TL', views:'1,24 Mn TikTok', viewsNum:1240000, voteQ:'Karabaş: BAĞLI ya da SERBEST', voteW:'SERBEST', url:IG_REELS_ALL },
-    { id:'B29', badge:'BÖLÜM 29', era:'era4', eraLabel:'Süt & Karabaş', title:'Yirmi Sekizinci', summary:'İpi çözülen Karabaş yeni doğan kuzuyu koynunda korur. 21 günlük süt geliri birikir (+31.920 TL), sürü 28 başa ulaşır ve 24 başlık ağıl dar gelir.', cash:'148.180 TL', views:'2,46 Mn', viewsNum:2460000, voteQ:'Ağıl için: BÜYÜT ya da SAT', voteW:'BÜYÜT', url:IG_REELS_ALL },
-    { id:'50K', badge:'50K ÖZEL', era:'era4', eraLabel:'Kanon Dışı Kutlama', special:true, title:'50 Bin Kişilik Hazırlık', summary:'Murat 50 bin misafir geliyor diye köyü tek çaydanlıkla ikram telaşına sokar. Çay yetmese de iki kişiden koca bir köy olunur.', url:IG_REELS_ALL },
-    { id:'B30', badge:'BÖLÜM 30', era:'era4', eraLabel:'Süt & Karabaş', title:'İmece', summary:'Karlı yokuşta direk çatlayınca Sabri Amca, Pınar, Nuri Amca ve komşular imeceyle malzemeyi indirir. Ağıl 40 başlık olur; Pınar 6 koyununa yer sorar.', cash:'99.180 TL (%34,9)', voteQ:'Pınar\'ın 6 koyunu: HATIR ya da PARA', voteW:'HATIR', url:IG_REELS_ALL },
+    { id:'B22', badge:'BÖLÜM 22', era:'era3', eraLabel:'Kendi Toprağımız', title:'Uzaksa Uzak', summary:'Yakın tarla ilçeli alıcıya gidince Zeynep kasayı bitirmez; Gülsüm Teyze\'nin dere boyundaki 5 dönüm arazisine 25.000 TL kapora verilir.', cash:'441.300 TL', views:'1,04 Mn', viewsNum:1036175, url:'https://www.instagram.com/reel/DhBB9jHNjNJ/' },
+    { id:'B23', badge:'BÖLÜM 23', era:'era3', eraLabel:'Kendi Toprağımız', title:'Kendi Toprağına Yürüyüş', summary:'Tapu alınır; sürü buzlu patikadan Pınar ve Cafer Amca\'yla dere boyuna indirilir. Gülsüm Teyze\'nin kablo makarasıyla taş ağılda ilk ışık ve ısıtıcı yanar.', cash:'131.700 TL + 250K arazi', voteQ:'Pınar\'a teşekkür: KUZU ya da PARA', voteW:'KUZU', url:'https://www.instagram.com/reel/DhDw6MSoF9B/' },
+    { id:'B24', badge:'BÖLÜM 24', era:'era4', eraLabel:'Süt & Karabaş', title:'Sabri Amca\'nın Ekmeği', summary:'İlçeli mandıracı köyün sütünü haftada 10.000 TL\'ye Murat\'a teklif eder. Murat "ekmeğini elinden almam" deyip teklifi reddeder.', cash:'131.700 TL', views:'1,58 Mn', viewsNum:1580109, voteQ:'Sabri Amca\'ya: ANLAT ya da SUS', voteW:'ANLAT', url:'https://www.instagram.com/reel/DhI0hNDNVm7/' },
+    { id:'B25', badge:'BÖLÜM 25', era:'era4', eraLabel:'Süt & Karabaş', title:'Avluda Kalan Süt', summary:'Mandıracı yeni şoföre geçince Pınar ve komşular yabancıya süt vermez. Sabri Amca\'nın avlusunda 8 güğüm (320 L) süt kesilme riskiyle kalır.', cash:'131.700 TL', voteQ:'8 güğüm süt: İLÇE ya da PEYNİR', voteW:'İLÇE', url:'https://www.instagram.com/reel/DhN4DmiIse7/' },
+    { id:'B26', badge:'BÖLÜM 26', era:'era4', eraLabel:'Süt & Karabaş', title:'Sekizinci Güğüm', summary:'Kesilen 8. güğümü saklamayan Sabri Amca ("O güğüm benim") 7 sağlam güğümü kurtarır. İlçe mandırası her sabah süt ister ve ortaklık başlar.', cash:'134.740 TL', views:'3,65 Mn · Rekor', viewsNum:3654790, voteQ:'Süt işi: KİRA ya da ORTAK', voteW:'ORTAK', url:'https://www.instagram.com/reel/DhQiuo_o9QL/' },
+    { id:'B27', badge:'BÖLÜM 27', era:'era4', eraLabel:'Süt & Karabaş', title:'Çitin Dışında', summary:'Murat ilk süt turundayken dere boyunda yalnız kalan Zeynep\'in karşısına boz kurt çıkar. Sabri Amca\'nın kornasıyla kurt çekilir ama gece izi kapıya gelir.', cash:'134.740 TL', voteQ:'Kurda karşı: KÖPEK ya da ÇİT', voteW:'KÖPEK', url:'https://www.instagram.com/reel/DhatrhEopny/' },
+    { id:'B28', badge:'BÖLÜM 28', era:'era4', eraLabel:'Süt & Karabaş', title:'Karabaş\'ın İlk Gecesi', summary:'İlk süt ortaklığı payı gelir; Nuri Amca\'nın çoban köpeği Karabaş alınır. Kurt gece yeniden inince bağlı ip sürünün uzak köşesine yetişmez.', cash:'116.260 TL', views:'1,60 Mn', viewsNum:1599856, voteQ:'Karabaş: BAĞLI ya da SERBEST', voteW:'SERBEST', url:'https://www.instagram.com/reel/Dhf6e00IWjz/' },
+    { id:'B29', badge:'BÖLÜM 29', era:'era4', eraLabel:'Süt & Karabaş', title:'Yirmi Sekizinci', summary:'İpi çözülen Karabaş yeni doğan kuzuyu koynunda korur. 21 günlük süt geliri birikir (+31.920 TL), sürü 28 başa ulaşır ve 24 başlık ağıl dar gelir.', cash:'148.180 TL', views:'2,53 Mn', viewsNum:2527454, voteQ:'Ağıl için: BÜYÜT ya da SAT', voteW:'BÜYÜT', url:'https://www.instagram.com/reel/DhiedXqo4SB/' },
+    { id:'50K', badge:'50K ÖZEL', era:'era4', eraLabel:'Kanon Dışı Kutlama', special:true, title:'50 Bin Kişilik Hazırlık', summary:'Murat 50 bin misafir geliyor diye köyü tek çaydanlıkla ikram telaşına sokar. Çay yetmese de iki kişiden koca bir köy olunur.', url:'https://www.instagram.com/reel/DhiwZNrI0Qd/' },
+    { id:'B30', badge:'BÖLÜM 30', era:'era4', eraLabel:'Süt & Karabaş', title:'İmece', summary:'Karlı yokuşta direk çatlayınca Sabri Amca, Pınar, Nuri Amca ve komşular imeceyle malzemeyi indirir. Ağıl 40 başlık olur; Pınar 6 koyununa yer sorar.', cash:'99.180 TL (%34,9)', voteQ:'Pınar\'ın 6 koyunu: HATIR ya da PARA', voteW:'HATIR', url:'https://www.instagram.com/reel/DhlLZe1tjUH/' },
     { id:'B31', badge:'BÖLÜM 31', era:'era4', eraLabel:'Süt & Karabaş · Son Bölüm', title:'Kırk Soba', summary:'Pınar\'ın 6 koyunu bedava ağıla yerleşir. Kapanan sobacıdan 40 soba alınır (−80.000 TL), 14 eksik ızgara ve mazotla kasa 13.180 TL\'ye iner; nalbur toptan 124.000 TL teklif eder.', cash:'13.180 TL (%26,3)', voteQ:'40 soba için aktif oylama:', voteW:'TANE / TOPTAN', voteOpen:true, url:'https://www.instagram.com/reel/DhnoHYUIEBR/' }
   ];
 
   var currentFilter = 'all';
   var currentQuery = '';
-  var newestFirst = false;
+  var newestFirst = true;
+  var showAll = false;
+  var INITIAL_LIMIT = 8;
 
   var gridEl = document.getElementById('epGrid');
   var emptyEl = document.getElementById('emptyState');
@@ -1694,6 +1749,10 @@ section{display:grid;gap:16px;min-width:0}
   var searchEl = document.getElementById('epSearch');
   var clearBtn = document.getElementById('searchClear');
   var sortBtn = document.getElementById('sortToggle');
+  var showMoreWrap = document.getElementById('showMoreWrap');
+  var showMoreBtn = document.getElementById('showMoreBtn');
+  sortBtn.setAttribute('aria-pressed', 'true');
+  sortBtn.textContent = 'Sıra: B31 → B1';
 
   function normTR(s){
     return (s || '').toLocaleLowerCase('tr-TR');
@@ -1718,11 +1777,20 @@ section{display:grid;gap:16px;min-width:0}
       list = list.slice().reverse();
     }
 
-    countEl.textContent = list.length + ' bölüm gösteriliyor' + (currentFilter === 'top' ? ' (izlenmeye göre sıralı)' : '');
+    var shouldTruncate = (currentFilter === 'all' && !q && !showAll && list.length > INITIAL_LIMIT);
+    var visible = shouldTruncate ? list.slice(0, INITIAL_LIMIT) : list;
+
+    countEl.textContent = shouldTruncate
+      ? (visible.length + ' / ' + list.length + ' bölüm gösteriliyor')
+      : (list.length + ' bölüm gösteriliyor' + (currentFilter === 'top' ? ' (Instagram izlenmesine göre sıralı)' : ''));
     emptyEl.hidden = list.length > 0;
     gridEl.hidden = list.length === 0;
+    showMoreWrap.hidden = !shouldTruncate;
+    if(shouldTruncate){
+      showMoreBtn.textContent = 'Tüm bölümleri göster (' + list.length + ')';
+    }
 
-    gridEl.innerHTML = list.map(function(ep){
+    gridEl.innerHTML = visible.map(function(ep){
       var badges = '<span class="ep-num">' + ep.badge + '</span>';
       if(ep.views) badges += '<span class="ep-views">' + ep.views + '</span>';
       if(ep.cash) badges += '<span class="ep-cash">' + ep.cash + '</span>';
@@ -1753,11 +1821,11 @@ section{display:grid;gap:16px;min-width:0}
   }
 
   function jumpToEpisode(epId){
-    // Ensure the episode is visible
     var target = document.getElementById('ep-' + epId);
     if(!target){
       currentFilter = 'all';
       currentQuery = '';
+      showAll = true;
       searchEl.value = '';
       clearBtn.hidden = true;
       document.querySelectorAll('.filter-btn').forEach(function(b){
@@ -1773,6 +1841,11 @@ section{display:grid;gap:16px;min-width:0}
       setTimeout(function(){ target.classList.remove('is-highlight'); }, 2400);
     }
   }
+
+  showMoreBtn.addEventListener('click', function(){
+    showAll = true;
+    renderEpisodes();
+  });
 
   // Filter buttons
   document.querySelectorAll('.filter-btn').forEach(function(btn){
